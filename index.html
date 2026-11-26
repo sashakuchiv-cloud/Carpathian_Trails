@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="css/style.css" />
     <script src="js/main.js" defer></script>
     <script src="js/validation.js" defer></script>
+    <script src="js/widget.js" defer></script>
   </head>                                                                       
   <body id="top">
     <a class="skip-link" href="#content">Перейти до основного вмісту</a>
@@ -31,6 +32,7 @@
             <li><a href="#benefits">Переваги</a></li>
             <li><a href="#routes">Маршрути</a></li>
             <li><a href="#planning">Планування</a></li>
+            <li><a href="#trip-calculator">Калькулятор</a></li>
             <li><a href="#gallery">Галерея</a></li>
             <li><a href="#media">Медіа</a></li>
             <li><a href="#location">Локація</a></li>
@@ -47,6 +49,7 @@
           <li><a href="#benefits">Переваги</a></li>
           <li><a href="#routes">Маршрути</a></li>
           <li><a href="#planning">Планування</a></li>
+          <li><a href="#trip-calculator">Калькулятор</a></li>
           <li><a href="#gallery">Галерея</a></li>
             <li><a href="#media">Медіа</a></li>
           <li><a href="#location">Локація</a></li>
@@ -180,6 +183,63 @@
             <li><span class="step-number">02</span><span><strong>Перевірте умови</strong><small>Уточніть прогноз, стан стежки та час до темряви.</small></span></li>
             <li><span class="step-number">03</span><span><strong>Підготуйте речі</strong><small>Візьміть воду, навігацію, теплий одяг і аптечку.</small></span></li>
           </ol>
+        </div>
+      </section>
+
+      <section class="section trip-calculator" id="trip-calculator" aria-labelledby="trip-calculator-title">
+        <div class="container">
+          <div class="section-intro">
+            <p class="eyebrow">Планування бюджету</p>
+            <h2 id="trip-calculator-title">Скільки коштуватиме ваш похід?</h2>
+            <p>Оберіть склад групи та умови мандрівки. Орієнтовна сума змінюється одразу.</p>
+          </div>
+          <div class="calculator-layout grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+            <form class="calculator-form rounded-2xl p-5 sm:p-8" id="trip-calculator-form" novalidate>
+              <div class="calculator-fields grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="calculator-field">
+                  <label for="trip-people">Кількість учасників</label>
+                  <input class="calculator-control w-full rounded-lg border px-4 py-3" id="trip-people" name="people" type="number" min="1" max="20" step="1" inputmode="numeric" value="2" required aria-describedby="trip-people-error" aria-invalid="false" />
+                  <p class="calculator-error" id="trip-people-error" aria-live="polite" hidden></p>
+                </div>
+                <div class="calculator-field">
+                  <label for="trip-days">Кількість днів</label>
+                  <input class="calculator-control w-full rounded-lg border px-4 py-3" id="trip-days" name="days" type="number" min="1" max="14" step="1" inputmode="numeric" value="3" required aria-describedby="trip-days-error" aria-invalid="false" />
+                  <p class="calculator-error" id="trip-days-error" aria-live="polite" hidden></p>
+                </div>
+                <div class="calculator-field sm:col-span-2">
+                  <label for="trip-route">Складність маршруту</label>
+                  <select class="calculator-control w-full rounded-lg border px-4 py-3" id="trip-route" name="route" required aria-describedby="trip-route-error" aria-invalid="false">
+                    <option value="easy">Легкий — без доплати</option>
+                    <option value="medium">Середній — +150 грн / особа / день</option>
+                    <option value="hard">Складний — +300 грн / особа / день</option>
+                  </select>
+                  <p class="calculator-error" id="trip-route-error" aria-live="polite" hidden></p>
+                </div>
+              </div>
+              <div class="calculator-options grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+                <label class="calculator-option flex items-start gap-3 rounded-lg p-4" for="trip-gear">
+                  <input id="trip-gear" name="gear" type="checkbox" />
+                  <span><strong>Оренда спорядження</strong><small>+180 грн / особа / день</small></span>
+                </label>
+                <label class="calculator-option flex items-start gap-3 rounded-lg p-4" for="trip-guide">
+                  <input id="trip-guide" name="guide" type="checkbox" />
+                  <span><strong>Супровід гіда</strong><small>+1200 грн / день за групу</small></span>
+                </label>
+              </div>
+            </form>
+            <div class="calculator-result rounded-2xl p-5 sm:p-8" role="group" aria-label="Результат розрахунку">
+              <p class="calculator-result-label">Орієнтовний бюджет групи</p>
+              <output id="trip-total" for="trip-people trip-days trip-route trip-gear trip-guide" aria-live="polite" aria-atomic="true">2 100 грн</output>
+              <p class="calculator-result-status" id="trip-status" role="status" aria-live="polite">Для 2 учасників на 3 дні.</p>
+              <dl class="calculator-breakdown">
+                <div><dt>Базові витрати</dt><dd id="trip-base-cost">2 100 грн</dd></div>
+                <div><dt>Складність маршруту</dt><dd id="trip-route-cost">0 грн</dd></div>
+                <div><dt>Оренда спорядження</dt><dd id="trip-gear-cost">0 грн</dd></div>
+                <div><dt>Супровід гіда</dt><dd id="trip-guide-cost">0 грн</dd></div>
+              </dl>
+              <p class="calculator-disclaimer">Навчальний розрахунок за умовними тарифами. Це не оферта; фактичну вартість і безпеку маршруту уточнюйте перед поїздкою.</p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -399,6 +459,7 @@
         <nav class="footer-column" aria-label="Навігація в підвалі">
           <h2>Сторінка</h2>
           <ul><li><a href="#benefits">Переваги</a></li><li><a href="#routes">Маршрути</a></li><li><a href="#planning">Планування</a></li><li><a href="#gallery">Галерея</a></li>
+            <li><a href="#trip-calculator">Калькулятор</a></li>
             <li><a href="#media">Медіа</a></li><li><a href="#about">Про проєкт</a></li><li><a href="#contact">Зв’язок</a></li></ul>
         </nav>
         <nav class="footer-column" aria-label="Маршрути в підвалі">

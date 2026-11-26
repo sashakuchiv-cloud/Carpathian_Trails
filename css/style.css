@@ -32,6 +32,38 @@
   --transition-fast: 180ms ease;
 }
 
+/* ЛР №11: калькулятор бюджету походу. */
+.trip-calculator { background: var(--color-surface-soft); }
+.calculator-form, .calculator-result { background: var(--color-surface); border: 1px solid var(--color-border); box-shadow: var(--shadow-card); min-width: 0; }
+.calculator-field label { display: block; margin-bottom: .5rem; font-weight: 700; }
+.calculator-control { min-height: 3.25rem; color: var(--color-text); background: var(--color-surface); border-color: var(--color-border); font: inherit; }
+.calculator-control:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; border-color: var(--color-focus); }
+.calculator-control.is-invalid { border-color: #b42318; box-shadow: 0 0 0 2px rgb(180 35 24 / 16%); }
+.calculator-control.is-invalid:focus-visible { outline-color: #b42318; }
+.calculator-error { margin: .4rem 0 0; color: #9f2118; font-size: .875rem; font-weight: 600; }
+.calculator-error[hidden] { display: none; }
+.calculator-option { border: 1px solid var(--color-border); background: var(--color-background); cursor: pointer; }
+.calculator-option:focus-within { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.calculator-option input { width: 1.2rem; height: 1.2rem; flex: none; margin-top: .2rem; accent-color: var(--color-primary); }
+.calculator-option strong, .calculator-option small { display: block; }
+.calculator-option small { margin-top: .2rem; color: var(--color-muted); line-height: 1.4; }
+.calculator-result { display: flex; flex-direction: column; }
+.calculator-result-label { margin-bottom: .4rem; color: var(--color-muted); font-weight: 700; }
+#trip-total { display: block; overflow-wrap: anywhere; color: var(--color-primary); font: 700 clamp(2.2rem, 6vw, 3.8rem)/1.1 var(--font-heading); }
+.calculator-result-status { min-height: 2.6rem; margin: .8rem 0 1.4rem; color: var(--color-muted); }
+.calculator-breakdown { margin: 0; border-top: 1px solid var(--color-border); }
+.calculator-breakdown div { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 0; border-bottom: 1px solid #dbe4dc; }
+.calculator-breakdown dt { color: var(--color-muted); }
+.calculator-breakdown dd { margin: 0; font-weight: 700; text-align: right; white-space: nowrap; }
+.calculator-disclaimer { margin: auto 0 0; padding-top: 1.4rem; color: var(--color-muted); font-size: .875rem; }
+@media (max-width: 359px) {
+  .calculator-breakdown div { display: block; }
+  .calculator-breakdown dd { text-align: left; }
+}
+@media (min-width: 1024px) and (max-width: 1350px) {
+  .header-cta { display: none !important; }
+}
+
 *,
 *::before,
 *::after {
