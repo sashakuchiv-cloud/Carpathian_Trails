@@ -1,0 +1,12 @@
+{
+  "name": "carpathian-trails-lab12",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tailwindcss -i css/tailwind.input.css -o css/tailwind.min.css -c tailwind.config.cjs --minify",
+    "check": "python scripts/check_site.py"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

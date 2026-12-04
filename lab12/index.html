@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Зелені стежки Карпат: порівнюйте демонстраційні маршрути, плануйте похід і перевіряйте погоду перед мандрівкою." />
+    <meta name="theme-color" content="#1f6b4f" />
+    <title>Зелені стежки Карпат — маршрути для вашої мандрівки</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/tailwind.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/main.js" defer></script>
+    <script src="js/validation.js" defer></script>
+    <script src="js/widget.js" defer></script>
+  </head>                                                                       
+  <body id="top">
+    <a class="skip-link" href="#content">Перейти до основного вмісту</a>
+
+    <header class="site-header">
+      <div class="container header-inner flex items-center justify-between gap-6">
+        <a class="brand" href="#top" aria-label="Зелені стежки Карпат — на початок сторінки">
+          <img src="assets/images/logo.svg" alt="" width="40" height="40" />
+          <span>Зелені стежки <strong>Карпат</strong></span>
+        </a>
+        <nav class="main-nav hidden lg:block" aria-label="Основна навігація">
+          <ul class="flex items-center gap-5 xl:gap-8">
+            <li><a href="#benefits">Переваги</a></li>
+            <li><a href="#routes">Маршрути</a></li>
+            <li><a href="#planning">Планування</a></li>
+            <li><a href="#trip-calculator">Калькулятор</a></li>
+            <li><a href="#gallery">Галерея</a></li>
+            <li><a href="#media">Медіа</a></li>
+            <li><a href="#location">Локація</a></li>
+            <li><a href="#contact">Зв’язок</a></li>
+          </ul>
+        </nav>
+        <a class="button button-primary header-cta hidden lg:inline-flex transition-colors duration-200 hover:bg-[#15563e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174f9b]" href="#routes">Обрати маршрут <span aria-hidden="true">→</span></a>
+        <button class="menu-toggle inline-flex lg:hidden items-center justify-center rounded-lg transition-colors hover:bg-[#f1f5ef] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174f9b]" type="button" aria-label="Відкрити меню" aria-controls="mobile-navigation" aria-expanded="false">
+          <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+      <nav class="mobile-nav lg:hidden" id="mobile-navigation" aria-label="Мобільна навігація" hidden>
+        <ul class="container grid grid-cols-1 gap-1 py-3">
+          <li><a href="#benefits">Переваги</a></li>
+          <li><a href="#routes">Маршрути</a></li>
+          <li><a href="#planning">Планування</a></li>
+          <li><a href="#trip-calculator">Калькулятор</a></li>
+          <li><a href="#gallery">Галерея</a></li>
+            <li><a href="#media">Медіа</a></li>
+          <li><a href="#location">Локація</a></li>
+          <li><a href="#contact">Зв’язок</a></li>
+          <li><a class="mobile-nav-cta" href="#routes">Обрати маршрут <span aria-hidden="true">→</span></a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="content">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-inner flex flex-col lg:flex-row items-center gap-0 lg:gap-8">
+          <div class="hero-content">
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> Ваша подорож починається тут</p>
+            <h1 id="hero-title">Відкрий Карпати <span>безпечно</span></h1>
+            <p class="hero-lead">Знайдіть стежку до душі, продумайте похід і збережіть важливе перед виходом у гори.</p>
+            <div class="hero-actions">
+              <a class="button button-primary w-full sm:w-auto transition-all duration-200 hover:bg-[#15563e] active:translate-y-0" href="#routes">Підібрати маршрут <span aria-hidden="true">→</span></a>
+              <a class="text-link" href="#planning">Як це працює <span aria-hidden="true">↓</span></a>
+            </div>
+            <p class="hero-note"><span aria-hidden="true">✓</span> <span id="typed-text">Продуманий маршрут — більше часу для вражень</span></p>
+          </div>
+          <div class="hero-visual">
+            <img src="assets/images/karpaty-hero-1376.webp" srcset="assets/images/karpaty-hero-688.webp 688w, assets/images/karpaty-hero-1376.webp 1376w" sizes="(max-width: 767px) 100vw, 50vw" alt="Ілюстрація Карпатських гір, туристичного рюкзака та схеми маршруту" width="1376" height="768" fetchpriority="high" decoding="async" />
+          </div>
+        </div>
+      </section>
+
+      <section class="section benefits" id="benefits" aria-labelledby="benefits-title">
+        <div class="container">
+          <div class="section-intro">
+            <p class="eyebrow">Для впевненої мандрівки</p>
+            <h2 id="benefits-title">Усе потрібне перед стартом</h2>
+            <p>Від першої ідеї до зібраного наплічника — важливі кроки поруч.</p>
+          </div>
+          <div class="benefit-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <article class="benefit-card transition-shadow duration-200 hover:shadow-lg">
+              <img src="assets/icons/route-navigator.png" alt="" width="80" height="80" loading="lazy" />
+              <h3>Зрозумілий вибір</h3>
+              <p>Порівнюйте протяжність, час і рівень складності, щоб знайти відповідну стежку.</p>
+            </article>
+            <article class="benefit-card transition-shadow duration-200 hover:shadow-lg">
+              <img src="assets/icons/offline-map.png" alt="" width="80" height="80" loading="lazy" />
+              <h3>Орієнтир у дорозі</h3>
+              <p>Тримайте план маршруту під рукою та перевіряйте умови перед виходом.</p>
+            </article>
+            <article class="benefit-card transition-shadow duration-200 hover:shadow-lg">
+              <img src="assets/icons/smart-generator.png" alt="" width="80" height="80" loading="lazy" />
+              <h3>Підготовка без метушні</h3>
+              <p>Плануйте спорядження заздалегідь, щоб ніщо важливе не лишилося вдома.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section routes" id="routes" aria-labelledby="routes-title">
+        <div class="container">
+          <div class="section-heading-row">
+            <div class="section-intro section-intro-left">
+              <p class="eyebrow">Натхнення для наступного походу</p>
+              <h2 id="routes-title">Популярні стежки</h2>
+              <p>Оберіть напрямок і почніть планувати свою пригоду.</p>
+            </div>
+            <a class="text-link" href="#planning">Поради з планування <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="route-filters flex flex-wrap gap-2 mb-6" role="group" aria-label="Фільтр за складністю маршруту">
+            <button class="filter-button" type="button" data-filter="all" aria-pressed="true">Усі маршрути</button>
+            <button class="filter-button" type="button" data-filter="easy" aria-pressed="false">Легкі</button>
+            <button class="filter-button" type="button" data-filter="medium" aria-pressed="false">Помірні</button>
+            <button class="filter-button" type="button" data-filter="hard" aria-pressed="false">Складні</button>
+          </div>
+          <p class="filter-status" role="status" aria-live="polite">Показано 3 маршрути</p>
+          <div class="route-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <article class="route-card group transition-all duration-200 hover:-translate-y-1 hover:shadow-xl" id="hoverla" data-difficulty="hard" aria-labelledby="hoverla-title">
+              <div class="route-art route-art-one"><img src="assets/images/karpaty-hero-1376.webp" alt="" loading="lazy" width="1376" height="768" decoding="async" /><span class="route-badge">Складний</span></div>
+              <div class="route-body">
+                <p class="route-region">Івано-Франківська область</p>
+                <h3 id="hoverla-title">Стежка до Говерли</h3>
+                <p>Підйом до найвищої вершини України для тих, хто готовий до виклику.</p>
+                <ul class="route-facts" aria-label="Параметри маршруту">
+                  <li><span aria-hidden="true">↗</span> 12 км</li>
+                  <li><span aria-hidden="true">◷</span> 5 год</li>
+                  <li><span aria-hidden="true">△</span> 890 м</li>
+                </ul>
+                <a class="card-link" href="#planning">Планувати похід <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+            <article class="route-card group transition-all duration-200 hover:-translate-y-1 hover:shadow-xl" id="borzhava" data-difficulty="medium" aria-labelledby="borzhava-title">
+              <div class="route-art route-art-two"><img src="assets/images/karpaty-hero-1376.webp" alt="" loading="lazy" width="1376" height="768" decoding="async" /><span class="route-badge">Помірний</span></div>
+              <div class="route-body">
+                <p class="route-region">Закарпатська область</p>
+                <h3 id="borzhava-title">Полонина Боржава</h3>
+                <p>Відкриті хребти, широкі краєвиди та простір для довгої прогулянки.</p>
+                <ul class="route-facts" aria-label="Параметри маршруту">
+                  <li><span aria-hidden="true">↗</span> 14 км</li>
+                  <li><span aria-hidden="true">◷</span> 6 год</li>
+                  <li><span aria-hidden="true">△</span> 620 м</li>
+                </ul>
+                <a class="card-link" href="#planning">Планувати похід <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+            <article class="route-card group transition-all duration-200 hover:-translate-y-1 hover:shadow-xl" id="synevyr" data-difficulty="easy" aria-labelledby="synevyr-title">
+              <div class="route-art route-art-three"><img src="assets/images/karpaty-hero-1376.webp" alt="" loading="lazy" width="1376" height="768" decoding="async" /><span class="route-badge">Легкий</span></div>
+              <div class="route-body">
+                <p class="route-region">Закарпатська область</p>
+                <h3 id="synevyr-title">Синевирська стежка</h3>
+                <p>Лісовий шлях до озера для спокійного знайомства з Карпатами.</p>
+                <ul class="route-facts" aria-label="Параметри маршруту">
+                  <li><span aria-hidden="true">↗</span> 8 км</li>
+                  <li><span aria-hidden="true">◷</span> 3 год</li>
+                  <li><span aria-hidden="true">△</span> 240 м</li>
+                </ul>
+                <a class="card-link" href="#planning">Планувати похід <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          </div>
+          <p class="data-note">Параметри маршрутів наведено для навчального макета. Перед походом перевірте актуальний трек, прогноз і правила відвідування.</p>
+        </div>
+      </section>
+
+      <section class="section planning" id="planning" aria-labelledby="planning-title">
+        <div class="container planning-inner grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+          <div class="planning-copy">
+            <p class="eyebrow">Три кроки до пригоди</p>
+            <h2 id="planning-title">Сплануйте похід впевнено</h2>
+            <p>Хороший маршрут починається з реалістичного плану. Оцініть свій досвід, погоду і доступний час.</p>
+            <a class="button button-light w-full sm:w-auto" href="#routes">Повернутися до маршрутів <span aria-hidden="true">→</span></a>
+          </div>
+          <ol class="planning-steps">
+            <li><span class="step-number">01</span><span><strong>Оберіть стежку</strong><small>Зіставте довжину та складність зі своїм досвідом.</small></span></li>
+            <li><span class="step-number">02</span><span><strong>Перевірте умови</strong><small>Уточніть прогноз, стан стежки та час до темряви.</small></span></li>
+            <li><span class="step-number">03</span><span><strong>Підготуйте речі</strong><small>Візьміть воду, навігацію, теплий одяг і аптечку.</small></span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section trip-calculator" id="trip-calculator" aria-labelledby="trip-calculator-title">
+        <div class="container">
+          <div class="section-intro">
+            <p class="eyebrow">Планування бюджету</p>
+            <h2 id="trip-calculator-title">Скільки коштуватиме ваш похід?</h2>
+            <p>Оберіть склад групи та умови мандрівки. Орієнтовна сума змінюється одразу.</p>
+          </div>
+          <div class="calculator-layout grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+            <form class="calculator-form rounded-2xl p-5 sm:p-8" id="trip-calculator-form" novalidate>
+              <div class="calculator-fields grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="calculator-field">
+                  <label for="trip-people">Кількість учасників</label>
+                  <input class="calculator-control w-full rounded-lg border px-4 py-3" id="trip-people" name="people" type="number" min="1" max="20" step="1" inputmode="numeric" value="2" required aria-describedby="trip-people-error" aria-invalid="false" />
+                  <p class="calculator-error" id="trip-people-error" aria-live="polite" hidden></p>
+                </div>
+                <div class="calculator-field">
+                  <label for="trip-days">Кількість днів</label>
+                  <input class="calculator-control w-full rounded-lg border px-4 py-3" id="trip-days" name="days" type="number" min="1" max="14" step="1" inputmode="numeric" value="3" required aria-describedby="trip-days-error" aria-invalid="false" />
+                  <p class="calculator-error" id="trip-days-error" aria-live="polite" hidden></p>
+                </div>
+                <div class="calculator-field sm:col-span-2">
+                  <label for="trip-route">Складність маршруту</label>
+                  <select class="calculator-control w-full rounded-lg border px-4 py-3" id="trip-route" name="route" required aria-describedby="trip-route-error" aria-invalid="false">
+                    <option value="easy">Легкий — без доплати</option>
+                    <option value="medium">Середній — +150 грн / особа / день</option>
+                    <option value="hard">Складний — +300 грн / особа / день</option>
+                  </select>
+                  <p class="calculator-error" id="trip-route-error" aria-live="polite" hidden></p>
+                </div>
+              </div>
+              <div class="calculator-options grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+                <label class="calculator-option flex items-start gap-3 rounded-lg p-4" for="trip-gear">
+                  <input id="trip-gear" name="gear" type="checkbox" />
+                  <span><strong>Оренда спорядження</strong><small>+180 грн / особа / день</small></span>
+                </label>
+                <label class="calculator-option flex items-start gap-3 rounded-lg p-4" for="trip-guide">
+                  <input id="trip-guide" name="guide" type="checkbox" />
+                  <span><strong>Супровід гіда</strong><small>+1200 грн / день за групу</small></span>
+                </label>
+              </div>
+            </form>
+            <div class="calculator-result rounded-2xl p-5 sm:p-8" role="group" aria-label="Результат розрахунку">
+              <p class="calculator-result-label">Орієнтовний бюджет групи</p>
+              <output id="trip-total" for="trip-people trip-days trip-route trip-gear trip-guide" aria-live="polite" aria-atomic="true">2 100 грн</output>
+              <p class="calculator-result-status" id="trip-status" role="status" aria-live="polite">Для 2 учасників на 3 дні.</p>
+              <dl class="calculator-breakdown">
+                <div><dt>Базові витрати</dt><dd id="trip-base-cost">2 100 грн</dd></div>
+                <div><dt>Складність маршруту</dt><dd id="trip-route-cost">0 грн</dd></div>
+                <div><dt>Оренда спорядження</dt><dd id="trip-gear-cost">0 грн</dd></div>
+                <div><dt>Супровід гіда</dt><dd id="trip-guide-cost">0 грн</dd></div>
+              </dl>
+              <p class="calculator-disclaimer">Навчальний розрахунок за умовними тарифами. Це не оферта; фактичну вартість і безпеку маршруту уточнюйте перед поїздкою.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section about" id="about" aria-labelledby="about-title">
+        <div class="container about-inner">
+          <div>
+            <p class="eyebrow">Про проєкт</p>
+            <h2 id="about-title">Ближче до природи, уважніше до деталей</h2>
+          </div>
+          <p>«Зелені стежки Карпат» — навчальний вебпроєкт про свідоме планування мандрівок. Ми показуємо, як ясна інформація про маршрут і доступний інтерфейс допомагають зробити перший крок.</p>
+        </div>
+      </section>
+
+      <section class="section showcase-section" id="gallery" aria-labelledby="showcase-title">
+        <div class="container">
+          <div class="section-intro"><p class="eyebrow">Натхнення для мандрівки</p>
+            <h2 id="showcase-title">П’ять краєвидів — п’ять історій</h2>
+            <p>Перегляньте напрямки у слайдері й відкрийте ілюстрації у повноекранній галереї.</p>
+          </div>
+          <div class="trail-carousel">
+            <div class="swiper trails-swiper" aria-label="Добірка п’яти карпатських напрямків">
+              <div class="swiper-wrapper">
+            <article class="swiper-slide trail-slide">
+              <img src="assets/images/karpaty-hero-1376.webp" alt="Ілюстрація карпатських гір і туристичного маршруту" loading="lazy" width="800" height="520" />
+              <div class="trail-slide-body"><span class="trail-region">Говерла · Складний маршрут</span>
+                <h3>Стежка до Говерли</h3><p>Вид на найвищу вершину України й досвід справжнього гірського сходження.</p>
+              </div>
+            </article>
+            <article class="swiper-slide trail-slide">
+              <img src="assets/images/borzhava.svg" alt="Ілюстрація зелених полонин Боржави" loading="lazy" width="800" height="520" />
+              <div class="trail-slide-body"><span class="trail-region">Боржава · Помірний маршрут</span>
+                <h3>Відкриті полонини</h3><p>Широкі хребти й ранкове світло для неспішної мандрівки.</p>
+              </div>
+            </article>
+            <article class="swiper-slide trail-slide">
+              <img src="assets/images/synevyr.svg" alt="Ілюстрація озера Синевир серед гір" loading="lazy" width="800" height="520" />
+              <div class="trail-slide-body"><span class="trail-region">Синевир · Легкий маршрут</span>
+                <h3>Озеро серед лісу</h3><p>Спокійна прогулянка до високогірного озера поміж смерек.</p>
+              </div>
+            </article>
+            <article class="swiper-slide trail-slide">
+              <img src="assets/images/pip-ivan.svg" alt="Ілюстрація гірської обсерваторії на вершині" loading="lazy" width="800" height="520" />
+              <div class="trail-slide-body"><span class="trail-region">Піп Іван · Складний маршрут</span>
+                <h3>До обсерваторії</h3><p>Кам'янистий гребінь Чорногори та впізнавана вершина на горизонті.</p>
+              </div>
+            </article>
+            <article class="swiper-slide trail-slide">
+              <img src="assets/images/shypit.svg" alt="Ілюстрація водоспаду Шипіт у лісі" loading="lazy" width="800" height="520" />
+              <div class="trail-slide-body"><span class="trail-region">Шипіт · Легкий маршрут</span>
+                <h3>До водоспаду Шипіт</h3><p>Лісова стежка, тінь високих дерев і шум води наприкінці шляху.</p>
+              </div>
+            </article>
+              </div>
+            </div>
+            <div class="trail-controls" aria-label="Керування слайдером">
+              <button class="trail-prev" type="button" aria-label="Попередній слайд">←</button>
+              <div class="trail-pagination"></div>
+              <button class="trail-next" type="button" aria-label="Наступний слайд">→</button>
+            </div>
+          </div>
+          <div class="gallery-heading"><h3>Галерея ілюстрацій</h3><p>Натисніть на зображення, щоб переглянути альбом.</p></div>
+          <div class="trail-gallery">
+            <a href="assets/images/karpaty-hero-1376.webp" data-fancybox="carpathian-gallery" data-caption="Карпати — ілюстрація з попередніх лабораторних робіт">
+              <img src="assets/images/karpaty-hero-1376.webp" alt="Карпатські гори й туристичний маршрут" loading="lazy" width="1376" height="768" decoding="async" /></a>
+            <a href="assets/images/synevyr.svg" data-fancybox="carpathian-gallery" data-caption="Озеро Синевир — ілюстрація для ЛР №10">
+              <img src="assets/images/synevyr.svg" alt="Ілюстрація озера Синевир" loading="lazy" width="800" height="520" /></a>
+            <a href="assets/images/shypit.svg" data-fancybox="carpathian-gallery" data-caption="Водоспад Шипіт — ілюстрація для ЛР №10">
+              <img src="assets/images/shypit.svg" alt="Ілюстрація водоспаду Шипіт" loading="lazy" width="800" height="520" /></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section media-section" id="media" aria-labelledby="media-title">
+        <div class="container">
+          <div class="section-intro">
+            <p class="eyebrow">Подивіться перед виходом</p>
+            <h2 id="media-title">Карпати ближче, ніж здається</h2>
+            <p>Відео допомагає відчути рельєф і настрій мандрівки. Для планування використовуйте перевірені актуальні треки.</p>
+          </div>
+          <div class="media-grid grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+            <article class="media-card p-4 sm:p-6">
+              <h3>Похід на озеро Несамовите через Говерлу</h3>
+              <p>Відео з YouTube про похід Чорногірським хребтом.</p>
+              <!-- YouTube embed: responsive 16:9 frame with accessible title and lazy loading. -->
+              <div class="embed-shell aspect-video w-full overflow-hidden rounded-xl shadow-lg">
+                <iframe class="embed-frame" src="https://www.youtube-nocookie.com/embed/oqT3U4lIcCc" title="Відео: похід на озеро Несамовите через Говерлу" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              </div>
+              <a class="text-link" href="https://www.youtube.com/watch?v=oqT3U4lIcCc" target="_blank" rel="noopener noreferrer" title="Відкрити відео про похід до озера Несамовите на YouTube у новій вкладці">Відкрити на YouTube <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="media-card p-4 sm:p-6">
+              <h3>Атмосфера Карпат</h3>
+              <video class="local-video aspect-video w-full rounded-xl shadow-lg" controls preload="metadata" poster="assets/images/karpaty-hero-1376.webp" aria-label="Анімаційний відеофрагмент Карпат із матеріалів лабораторної роботи 3">
+                <source src="assets/video/hero-background.mp4" type="video/mp4" />
+                Ваш браузер не підтримує відео HTML5.
+              </video>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section weather-section" id="weather" aria-labelledby="weather-title">
+        <div class="container weather-layout grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+          <div>
+            <p class="eyebrow">Умови перед походом</p>
+            <h2 id="weather-title">Перевірте погоду біля Говерли</h2>
+            <p>Поточні погодні дані для координат Говерли надходять із сервісу Open-Meteo. У горах умови швидко змінюються, тому перед виходом звірте прогноз і повідомлення рятувальників.</p>
+            <a class="text-link" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" title="Відкрити джерело погодних даних Open-Meteo у новій вкладці">Джерело даних: Open-Meteo <span aria-hidden="true">↗</span></a>
+          </div>
+          <!-- Dynamic third-party weather informer: populated from Open-Meteo by js/main.js. -->
+          <aside class="weather-widget" aria-labelledby="widget-title">
+            <div class="weather-widget-header">
+              <div><p class="weather-kicker">Поточні умови</p><h3 id="widget-title">Говерла · 48.16021, 24.49994</h3></div>
+              <button class="weather-refresh transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174f9b]" type="button" title="Оновити погодні дані">Оновити</button>
+            </div>
+            <p id="weather-status" role="status" aria-live="polite">Завантаження погодних даних…</p>
+            <dl class="weather-values" hidden>
+              <div><dt>Температура</dt><dd id="weather-temp">—</dd></div>
+              <div><dt>Вітер</dt><dd id="weather-wind">—</dd></div>
+              <div><dt>Опади</dt><dd id="weather-rain">—</dd></div>
+            </dl>
+            <p class="weather-updated" id="weather-updated"></p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section location-section" id="location" aria-labelledby="location-title">
+        <div class="container location-layout grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+          <div>
+            <p class="eyebrow">Орієнтир на мапі</p>
+            <h2 id="location-title">Де розташована Говерла</h2>
+            <p>Карта показує вершину як географічний орієнтир. Це не навігаційний трек: для походу потрібні актуальні маршрут, умови доступу й офлайн-мапа.</p>
+            <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=48.16021%2C24.49994" target="_blank" rel="noopener noreferrer" title="Відкрити Говерлу на Google Maps у новій вкладці">Відкрити в Google Maps <span aria-hidden="true">↗</span></a>
+          </div>
+          <!-- Google Maps embed: responsive container, descriptive title, and lazy loading. -->
+          <figure class="map-figure">
+            <div class="embed-shell map-shell w-full overflow-hidden rounded-xl shadow-lg">
+              <iframe class="embed-frame" src="https://www.google.com/maps?q=48.16021,24.49994&amp;z=12&amp;output=embed" title="Інтерактивна карта Google Maps: вершина Говерла" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+            <figcaption>Вершина Говерла, Українські Карпати.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="container">
+          <div class="section-intro">
+            <p class="eyebrow">Навчальна форма зворотного зв’язку</p>
+            <h2 id="contact-title">Поділіться запитанням про мандрівку</h2>
+            <p>Спробуйте форму та перевірку полів. Це демонстрація: введені дані не надсилаються і не зберігаються.</p>
+          </div>
+
+          <form class="feedback-form mx-auto w-full max-w-4xl rounded-2xl p-5 sm:p-8" id="feedbackForm" novalidate>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+              <div class="form-field">
+                <label for="username">Ім’я <span aria-hidden="true">*</span></label>
+                <input class="form-control w-full min-h-12 rounded-lg border px-4 py-3 transition-colors" type="text" id="username" name="username" autocomplete="name" minlength="2" maxlength="80" required aria-invalid="false" aria-describedby="usernameHint usernameError" />
+                <p class="form-hint" id="usernameHint">Від 2 до 80 символів; літери, пробіл, дефіс або апостроф.</p>
+                <p class="form-error" id="usernameError" aria-live="polite" hidden></p>
+              </div>
+              <div class="form-field">
+                <label for="email">Електронна пошта <span aria-hidden="true">*</span></label>
+                <input class="form-control w-full min-h-12 rounded-lg border px-4 py-3 transition-colors" type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required aria-invalid="false" aria-describedby="emailHint emailError" />
+                <p class="form-hint" id="emailHint">Наприклад, user@example.com.</p>
+                <p class="form-error" id="emailError" aria-live="polite" hidden></p>
+              </div>
+              <div class="form-field md:col-span-2">
+                <label for="phone">Номер телефону <span aria-hidden="true">*</span></label>
+                <input class="form-control w-full min-h-12 rounded-lg border px-4 py-3 transition-colors" type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="13" required aria-invalid="false" aria-describedby="phoneHint phoneError" />
+                <p class="form-hint" id="phoneHint">Строгий формат: +380501234567, без пробілів і дужок.</p>
+                <p class="form-error" id="phoneError" aria-live="polite" hidden></p>
+              </div>
+              <div class="form-field md:col-span-2">
+                <label for="message">Повідомлення <span aria-hidden="true">*</span></label>
+                <textarea class="form-control w-full rounded-lg border px-4 py-3 transition-colors" id="message" name="message" rows="6" minlength="10" maxlength="2000" required aria-invalid="false" aria-describedby="messageHint messageError"></textarea>
+                <p class="form-hint" id="messageHint">Від 10 до 2000 символів. Не вказуйте чутливі дані.</p>
+                <p class="form-error" id="messageError" aria-live="polite" hidden></p>
+              </div>
+              <div class="form-field form-agreement md:col-span-2">
+                <div class="agreement-row flex items-start gap-3">
+                  <input class="agreement-control mt-1 h-5 w-5 rounded border transition-colors" type="checkbox" id="agreement" name="agreement" value="yes" required aria-invalid="false" aria-describedby="agreementError" />
+                  <label for="agreement">Погоджуюся з <a href="privacy.html" target="_blank" rel="noopener noreferrer">демонстраційною політикою конфіденційності</a> <span aria-hidden="true">*</span></label>
+                </div>
+                <p class="form-error" id="agreementError" aria-live="polite" hidden></p>
+              </div>
+            </div>
+            <div class="form-actions flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mt-6">
+              <p>Поля із <span aria-hidden="true">*</span> обов’язкові. Форма працює лише як навчальна імітація.</p>
+              <button class="button button-primary form-submit w-full sm:w-auto min-h-12 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174f9b]" type="submit" disabled>Надіслати</button>
+            </div>
+            <p class="form-status" id="feedbackStatus" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="section final-cta" id="start" aria-labelledby="start-title">
+        <div class="container final-cta-inner">
+          <p class="eyebrow">Почніть із простого кроку</p>
+          <h2 id="start-title">Знайдіть стежку для своєї мандрівки</h2>
+          <p>Порівняйте демонстраційні маршрути, а перед реальним походом перевірте актуальні джерела.</p>
+          <a class="button button-primary w-full sm:w-auto transition-colors duration-200 hover:bg-[#15563e] hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174f9b]" href="#routes">Обрати маршрут <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="feedback-dialog rounded-2xl p-6 sm:p-8" id="feedbackSuccessDialog" aria-labelledby="feedbackDialogTitle" aria-describedby="feedbackDialogDescription">
+      <h2 id="feedbackDialogTitle">Дякуємо!</h2>
+      <p id="feedbackDialogDescription">Форма успішно пройшла клієнтську валідацію. Це демонстрація: повідомлення не надсилалося на сервер.</p>
+      <button class="button button-primary min-h-12 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174f9b]" type="button" id="feedbackDialogClose" autofocus>Закрити</button>
+    </dialog>
+
+    <footer class="site-footer">
+      <div class="container footer-inner grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+        <div class="footer-column footer-brand-column">
+          <a class="footer-brand" href="#top">Зелені стежки Карпат</a>
+          <p>Навчальна платформа для уважного планування мандрівок Карпатами.</p>
+        </div>
+        <nav class="footer-column" aria-label="Навігація в підвалі">
+          <h2>Сторінка</h2>
+          <ul><li><a href="#benefits">Переваги</a></li><li><a href="#routes">Маршрути</a></li><li><a href="#planning">Планування</a></li><li><a href="#gallery">Галерея</a></li>
+            <li><a href="#trip-calculator">Калькулятор</a></li>
+            <li><a href="#media">Медіа</a></li><li><a href="#about">Про проєкт</a></li><li><a href="#contact">Зв’язок</a></li></ul>
+        </nav>
+        <nav class="footer-column" aria-label="Маршрути в підвалі">
+          <h2>Маршрути</h2>
+          <ul><li><a href="#hoverla">Говерла</a></li><li><a href="#borzhava">Боржава</a></li><li><a href="#synevyr">Синевир</a></li></ul>
+        </nav>
+        <div class="footer-column">
+          <h2>Перед виходом</h2>
+          <p>Перевірте актуальний трек, прогноз погоди та правила відвідування.</p>
+          <a href="#weather">Погода біля Говерли</a><br />
+          <a href="#location">Говерла на карті</a><br />
+          <a class="back-to-top" href="#top">До початку <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+      <div class="container footer-bottom">Навчальний прототип · © 2026</div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="js/plugins.js"></script>
+  </body>
+</html>
