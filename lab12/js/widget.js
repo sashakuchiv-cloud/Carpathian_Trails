@@ -1,93 +1,155 @@
 "use strict";
-
-// Умовні навчальні тарифи, грн. Модуль не створює глобальних змінних.
 (() => {
-  const RATES = Object.freeze({ base: 350, easy: 0, medium: 150, hard: 300, gear: 180, guide: 1200 });
-  const money = (amount) => `${new Intl.NumberFormat("uk-UA", { maximumFractionDigits: 0 }).format(amount)} грн`;
-
-  function initCalculator() {
+  const gear = { tent: "намет", bag: "спальник", mat: "каремат", pack: "рюкзак", poles: "палиці" };
+  const advice = {
+    easy: "Легкий маршрут: перевірте погоду, воду та час повернення.",
+    medium: "Середній маршрут: потрібні відповідне взуття, дощовик і навігація.",
+    hard: "Складний маршрут: потрібна підготовка, перевірка умов і спорядження; розгляньте гіда."
+  };
+  const money = cents => `${new Intl.NumberFormat("uk-UA", {minimumFractionDigits:2, maximumFractionDigits:2}).format(cents / 100)} грн`;
+  function init() {
     const form = document.querySelector("#trip-calculator-form");
     if (!form) return;
-
-    const fields = {
-      people: form.querySelector("#trip-people"),
-      days: form.querySelector("#trip-days"),
-      route: form.querySelector("#trip-route"),
-      gear: form.querySelector("#trip-gear"),
-      guide: form.querySelector("#trip-guide")
-    };
-    const result = {
-      total: document.querySelector("#trip-total"),
-      status: document.querySelector("#trip-status"),
-      base: document.querySelector("#trip-base-cost"),
-      route: document.querySelector("#trip-route-cost"),
-      gear: document.querySelector("#trip-gear-cost"),
-      guide: document.querySelector("#trip-guide-cost")
-    };
-    const errors = {
-      people: document.querySelector("#trip-people-error"),
-      days: document.querySelector("#trip-days-error"),
-      route: document.querySelector("#trip-route-error")
-    };
-    if ([...Object.values(fields), ...Object.values(result), ...Object.values(errors)].some((node) => !node)) return;
-
-    const setError = (field, errorNode, message) => {
-      const invalid = Boolean(message);
-      field.setAttribute("aria-invalid", String(invalid));
-      field.classList.toggle("is-invalid", invalid);
-      errorNode.textContent = message;
-      errorNode.hidden = !invalid;
-    };
-
-    const readInteger = (field, errorNode, min, max, label) => {
-      const raw = field.value.trim();
-      const value = /^\d+$/.test(raw) ? Number(raw) : NaN;
-      const valid = Number.isSafeInteger(value) && value >= min && value <= max && !field.validity.badInput;
-      setError(field, errorNode, valid ? "" : `Введіть ${label} від ${min} до ${max} цілим числом.`);
-      return valid ? value : null;
-    };
-
-    function update() {
-      const people = readInteger(fields.people, errors.people, 1, 20, "кількість учасників");
-      const days = readInteger(fields.days, errors.days, 1, 14, "кількість днів");
-      const route = fields.route.value;
-      const routeValid = Object.hasOwn(RATES, route) && ["easy", "medium", "hard"].includes(route);
-      setError(fields.route, errors.route, routeValid ? "" : "Оберіть доступну складність маршруту.");
-
-      if (people === null || days === null || !routeValid) {
-        result.total.textContent = "—";
-        result.status.textContent = "Виправте позначені поля, щоб побачити розрахунок.";
-        for (const key of ["base", "route", "gear", "guide"]) result[key].textContent = "—";
-        return;
-      }
-
-      const base = people * days * RATES.base;
-      const routeCost = people * days * RATES[route];
-      const gear = fields.gear.checked ? people * days * RATES.gear : 0;
-      const guide = fields.guide.checked ? days * RATES.guide : 0;
-      const total = base + routeCost + gear + guide;
-      // Додатковий захист на випадок майбутніх змін тарифів чи діапазонів.
-      if (!Number.isSafeInteger(total) || total < 0) {
-        result.total.textContent = "—";
-        result.status.textContent = "Розрахунок зараз недоступний. Перевірте параметри.";
-        for (const key of ["base", "route", "gear", "guide"]) result[key].textContent = "—";
-        return;
-      }
-
-      result.total.textContent = money(total);
-      result.status.textContent = `Учасників: ${people}; днів: ${days}. Сума за всю групу.`;
-      result.base.textContent = money(base);
-      result.route.textContent = money(routeCost);
-      result.gear.textContent = money(gear);
-      result.guide.textContent = money(guide);
+    const f = key => form.querySelector(`#trip-${key}`);
+    const o = key => document.querySelector(`#trip-${key}`);
+    const categories = ["food", "stay", "transport", "gear", "guide"];
+    let nightsEdited = false;
+    function error(key, message) {
+      const control = f(key), node = o(`${key}-error`);
+      control.setAttribute("aria-invalid", String(Boolean(message)));
+      control.classList.toggle("is-invalid", Boolean(message));
+      node.textContent = message;
+      node.hidden = !message;
     }
-
-    form.addEventListener("input", update);
-    form.addEventListener("change", update);
-    form.addEventListener("submit", (event) => event.preventDefault());
+    function integer(key, min, max) {
+      const raw = f(key).value.trim(), value = /^\d+$/.test(raw) ? Number(raw) : NaN;
+      const ok = Number.isSafeInteger(value) && value >= min && value <= max && !f(key).validity.badInput;
+      error(key, ok ? "" : `Введіть ціле число від ${min} до ${max}.`);
+      return ok ? value : null;
+    }
+    function amount(key) {
+      const raw = f(key).value.trim().replace(",", ".");
+      const value = /^\d+(?:\.\d{1,2})?$/.test(raw) ? Number(raw) : NaN;
+      const cents = Math.round(value * 100);
+      const ok = Number.isFinite(value) && Number.isSafeInteger(cents) && value >= 0 && value <= 100000 && !f(key).validity.badInput;
+      error(key, ok ? "" : "Введіть суму від 0 до 100 000 грн (до двох знаків після коми).");
+      return ok ? cents : null;
+    }
+    function choice(key, allowed) {
+      const value = f(key).value, ok = allowed.includes(value);
+      error(key, ok ? "" : "Оберіть доступний варіант зі списку.");
+      return ok ? value : null;
+    }
+    function readMoney(key, state) {
+      const value = amount(key);
+      if (value === null) state.valid = false;
+      return value ?? 0;
+    }
+    function readCount(key, min, max, state) {
+      const value = integer(key, min, max);
+      if (value === null) state.valid = false;
+      return value ?? 0;
+    }
+    function clear() {
+      for (const key of ["total", "per-person", "per-day"]) o(key).textContent = "—";
+      o("status").textContent = "Виправте позначені поля, щоб побачити кошторис.";
+      for (const key of categories) { o(`${key}-cost`).textContent = "—"; o(`${key}-formula`).textContent = ""; }
+    }
+    function update() {
+      const people = integer("people", 1, 20), days = integer("days", 1, 14);
+      const nights = integer("nights", 0, days === null ? 13 : days - 1);
+      const route = choice("route", Object.keys(advice));
+      const food = choice("food", ["own", "cook", "dining"]);
+      const stay = choice("stay", ["free", "camp", "shelter"]);
+      const transport = choice("transport", ["self", "public", "transfer"]);
+      const state = { valid: [people, days, nights, route, food, stay, transport].every(x => x !== null) };
+      o("route-advice").textContent = route ? advice[route] + " Складність сама по собі не додає витрат." : "";
+      o("meals").hidden = food === "own";
+      o("stay-fields").hidden = nights === 0 || stay === "free";
+      o("transport-fields").hidden = transport === "self";
+      o("guide-fields").hidden = !f("guide").checked;
+      o("food-hint").textContent = food === "own" ? "Власні продукти не включено в кошторис." : "Сніданок, обід і вечеря на особу за день. Початкові суми — приклад бюджету, не ринковий тариф.";
+      o("stay-hint").textContent = nights === 0 ? "Ночей немає: проживання не нараховується." : stay === "free" ? "Безоплатне розміщення можливе лише там, де воно дозволене." : "Оберіть одиницю тарифу та кількість місць; ціну уточніть перед бронюванням.";
+      let foodCost = 0, foodFormula = "Власні продукти · не враховано";
+      if (food && food !== "own") {
+        const day = ["breakfast", "lunch", "dinner"].reduce((sum, key) => sum + readMoney(key, state), 0);
+        foodCost = (people ?? 0) * (days ?? 0) * day;
+        foodFormula = `${people ?? "?"} осіб × ${days ?? "?"} днів × ${money(day)} (сніданок + обід + вечеря)`;
+      } else ["breakfast", "lunch", "dinner"].forEach(key => error(key, ""));
+      let stayCost = 0, stayFormula = nights === 0 ? "0 ночей" : "Дозволене безоплатне місце";
+      if (nights !== 0 && stay && stay !== "free") {
+        const unit = choice("stay-unit", ["person", "tent", "place"]);
+        if (!unit) state.valid = false;
+        f("stay-qty").closest(".calculator-field").hidden = unit === "person";
+        const qty = unit === "person" ? (people ?? 0) : readCount("stay-qty", 1, 20, state);
+        if (unit === "person") error("stay-qty", "");
+        const rate = readMoney("stay-rate", state);
+        stayCost = qty * (nights ?? 0) * rate;
+        stayFormula = `${qty} ${unit === "person" ? "осіб" : unit === "tent" ? "наметів" : "місць"} × ${nights ?? "?"} ночей × ${money(rate)}`;
+      } else ["stay-unit", "stay-qty", "stay-rate"].forEach(key => error(key, ""));
+      let transportCost = 0, transportFormula = "Самостійний доїзд · не враховано";
+      if (transport && transport !== "self") {
+        const rate = readMoney("transport-rate", state);
+        transportCost = transport === "public" ? (people ?? 0) * rate : rate;
+        transportFormula = transport === "public" ? `${people ?? "?"} осіб × ${money(rate)} за квитки в обидва боки` : `Трансфер групи: ${money(rate)} за поїздку`;
+      } else error("transport-rate", "");
+      let gearCost = 0;
+      const parts = [];
+      for (const [key, name] of Object.entries(gear)) {
+        if (["tent", "bag", "mat"].includes(key)) f(`gear-${key}-qty`).closest(".gear-line").hidden = nights === 0;
+        const qty = readCount(`gear-${key}-qty`, 0, 20, state);
+        const rentalDays = nights === 0 && ["tent", "bag", "mat"].includes(key) ? 0 : (days ?? 0);
+        if (qty > 0 && rentalDays > 0) {
+          const rate = readMoney(`gear-${key}-rate`, state);
+          gearCost += qty * rentalDays * rate;
+          parts.push(`${name}: ${qty} × ${rentalDays} дн. × ${money(rate)}`);
+        } else error(`gear-${key}-rate`, "");
+      }
+      let guideCost = 0, guideFormula = "Без гіда";
+      if (f("guide").checked) {
+        const groups = Math.ceil((people ?? 0) / 10);
+        const rate = readMoney("guide-rate", state);
+        guideCost = groups * (days ?? 0) * rate;
+        guideFormula = `${groups} гід(и) для груп до 10 осіб × ${days ?? "?"} дн. × ${money(rate)}`;
+      } else error("guide-rate", "");
+      const values = { food: [foodCost, foodFormula], stay: [stayCost, stayFormula], transport: [transportCost, transportFormula], gear: [gearCost, parts.join("; ") || "Власне спорядження або немає ночівлі"], guide: [guideCost, guideFormula] };
+      const total = Object.values(values).reduce((sum, [cost]) => sum + cost, 0);
+      if (!state.valid || !Number.isSafeInteger(total) || Object.values(values).some(([cost]) => !Number.isSafeInteger(cost) || cost < 0)) { clear(); return; }
+      for (const [key, [cost, formula]] of Object.entries(values)) {
+        o(`${key}-cost`).textContent = money(cost);
+        o(`${key}-formula`).textContent = formula;
+      }
+      o("total").textContent = money(total);
+      o("per-person").textContent = money(Math.round(total / people));
+      o("per-day").textContent = money(Math.round(total / people / days));
+      o("status").textContent = `${people} осіб · ${days} дн. · ${nights} ночей. Складність не змінює суму.`;
+    }
+    form.addEventListener("input", event => {
+      if (event.target.id === "trip-nights") nightsEdited = true;
+      if (event.target.id === "trip-days") {
+        const days = Number(f("days").value);
+        if (Number.isSafeInteger(days) && days >= 1 && days <= 14) {
+          if (!nightsEdited || days === 1) f("nights").value = String(days - 1);
+          f("nights").max = String(days - 1);
+        }
+      }
+      update();
+    });
+    form.addEventListener("change", event => {
+      if (event.target.id === "trip-food") {
+        const preset = {cook:[80,120,100], dining:[150,250,250]}[f("food").value];
+        if (preset) ["breakfast","lunch","dinner"].forEach((key, i) => { f(key).value = preset[i]; });
+      }
+      if (event.target.id === "trip-stay") {
+        f("stay-unit").value = f("stay").value === "camp" ? "person" : "place";
+        f("stay-rate").value = f("stay").value === "camp" ? "100" : "500";
+      }
+      if (event.target.id === "trip-transport") f("transport-rate").value = "0";
+      update();
+    });
+    form.addEventListener("submit", event => event.preventDefault());
     update();
   }
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initCalculator, { once: true });
-  else initCalculator();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, {once:true});
+  else init();
 })();
