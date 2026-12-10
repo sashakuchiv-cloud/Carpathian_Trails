@@ -1,5 +1,5 @@
 {
-  "checked_utc": "2026-12-10T18:00:52.412944+00:00",
+  "checked_utc": "2026-12-10T18:27:18.779042+00:00",
   "cases": [
     {
       "name": "initial concrete budget",
@@ -9,38 +9,44 @@
     },
     {
       "name": "all compatible services",
-      "actual": "41 470,00 грн",
-      "expected": "41 470,00 грн",
+      "actual": "44 080,00 грн",
+      "expected": "44 080,00 грн",
       "pass": true
     },
     {
       "name": "group transfer is charged once",
-      "actual": "44 170,00 грн",
-      "expected": "44 170,00 грн",
+      "actual": "46 780,00 грн",
+      "expected": "46 780,00 грн",
       "pass": true
     },
     {
-      "name": "camp billed per tent with decimal tariff",
-      "actual": "40 772,00 грн",
-      "expected": "40 772,00 грн",
+      "name": "camp billed per tent without assumed capacity",
+      "actual": "43 382,00 грн",
+      "expected": "43 382,00 грн",
+      "pass": true
+    },
+    {
+      "name": "insufficient individual places blocked",
+      "actual": "—",
+      "expected": "—",
       "pass": true
     },
     {
       "name": "shelter-style place billing",
-      "actual": "41 971,50 грн",
-      "expected": "41 971,50 грн",
+      "actual": "45 582,50 грн",
+      "expected": "45 582,50 грн",
       "pass": true
     },
     {
       "name": "guide capacity for 11 people",
-      "actual": "79 870,00 грн",
-      "expected": "79 870,00 грн",
+      "actual": "82 480,00 грн",
+      "expected": "82 480,00 грн",
       "pass": true
     },
     {
       "name": "zero paid accommodation tariff allowed",
-      "actual": "40 470,00 грн",
-      "expected": "40 470,00 грн",
+      "actual": "43 080,00 грн",
+      "expected": "43 080,00 грн",
       "pass": true
     },
     {
@@ -170,15 +176,51 @@
       "pass": true
     },
     {
-      "name": "day gear still charged",
-      "actual": "90,00 грн",
-      "expected": "90,00 грн",
+      "name": "one-day gear respects two-day rental minimum",
+      "actual": "280,00 грн",
+      "expected": "280,00 грн",
+      "pass": true
+    },
+    {
+      "name": "invalid overnight quantity blocks multi-day budget",
+      "actual": "—",
+      "expected": "—",
+      "pass": true
+    },
+    {
+      "name": "previously invalid overnight quantity ignored after removing nights",
+      "actual": "280,00 грн",
+      "expected": "280,00 грн",
+      "pass": true
+    },
+    {
+      "name": "hidden invalid tent quantity ignored without nights",
+      "actual": "280,00 грн",
+      "expected": "280,00 грн",
+      "pass": true
+    },
+    {
+      "name": "hidden invalid bag quantity ignored without nights",
+      "actual": "280,00 грн",
+      "expected": "280,00 грн",
+      "pass": true
+    },
+    {
+      "name": "hidden invalid mat quantity ignored without nights",
+      "actual": "280,00 грн",
+      "expected": "280,00 грн",
+      "pass": true
+    },
+    {
+      "name": "hidden invalid quantities revalidated when nights return",
+      "actual": "—",
+      "expected": "—",
       "pass": true
     },
     {
       "name": "rapid parameter changes",
-      "actual": "1 030,00 грн",
-      "expected": "1 030,00 грн",
+      "actual": "820,00 грн",
+      "expected": "820,00 грн",
       "pass": true
     },
     {
@@ -217,9 +259,16 @@
   "screenshots": [
     "revised_01_default.png",
     "revised_01_budget.png",
+    "revised_01_overview.png",
     "revised_02_all_services.png",
     "revised_02_budget.png",
+    "revised_edge_negative.png",
+    "revised_edge_empty.png",
+    "revised_edge_fraction.png",
+    "revised_edge_huge.png",
+    "revised_edge_money.png",
     "revised_03_one_day.png",
+    "revised_03_one_day_overview.png",
     "revised_04_width_375.png",
     "revised_05_mobile_viewport.png",
     "revised_04_width_1440.png"

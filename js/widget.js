@@ -83,6 +83,10 @@
         f("stay-qty").closest(".calculator-field").hidden = unit === "person";
         const qty = unit === "person" ? (people ?? 0) : readCount("stay-qty", 1, 20, state);
         if (unit === "person") error("stay-qty", "");
+        if (unit === "place" && people !== null && qty > 0 && qty < people) {
+          error("stay-qty", `Для ${people} учасників потрібно щонайменше ${people} індивідуальних місць. Змініть кількість або оберіть тариф за намет із відомою місткістю.`);
+          state.valid = false;
+        }
         const rate = readMoney("stay-rate", state);
         stayCost = qty * (nights ?? 0) * rate;
         stayFormula = `${qty} ${unit === "person" ? "осіб" : unit === "tent" ? "наметів" : "місць"} × ${nights ?? "?"} ночей × ${money(rate)}`;
@@ -96,9 +100,15 @@
       let gearCost = 0;
       const parts = [];
       for (const [key, name] of Object.entries(gear)) {
-        if (["tent", "bag", "mat"].includes(key)) f(`gear-${key}-qty`).closest(".gear-line").hidden = nights === 0;
+        const overnightOnly = ["tent", "bag", "mat"].includes(key);
+        if (overnightOnly) f(`gear-${key}-qty`).closest(".gear-line").hidden = nights === 0;
+        if (overnightOnly && nights === 0) {
+          error(`gear-${key}-qty`, "");
+          error(`gear-${key}-rate`, "");
+          continue;
+        }
         const qty = readCount(`gear-${key}-qty`, 0, 20, state);
-        const rentalDays = nights === 0 && ["tent", "bag", "mat"].includes(key) ? 0 : (days ?? 0);
+        const rentalDays = days === null ? 0 : Math.max(days, 2); // 4RIDE: мінімум дві доби оренди.
         if (qty > 0 && rentalDays > 0) {
           const rate = readMoney(`gear-${key}-rate`, state);
           gearCost += qty * rentalDays * rate;

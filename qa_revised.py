@@ -58,6 +58,13 @@ def result_shot(page, name):
     report["screenshots"].append(name)
 
 
+def edge_shot(page, name, offset=0):
+    page.evaluate("(offset) => window.scrollTo(0, document.querySelector('#trip-calculator').offsetTop + offset)", offset)
+    page.wait_for_timeout(80)
+    page.screenshot(path=str(SHOTS / name))
+    report["screenshots"].append(name)
+
+
 try:
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=r"C:\Program Files\Google\Chrome\Application\chrome.exe", headless=True)
@@ -69,6 +76,7 @@ try:
         check(page, "initial concrete budget", "2 200,00 грн")
         shot(page, "revised_01_default.png")
         result_shot(page, "revised_01_budget.png")
+        edge_shot(page, "revised_01_overview.png")
 
         set_value(page, "people", 5)
         set_value(page, "days", 3)
@@ -77,31 +85,34 @@ try:
         for key, qty in {"tent": 2, "bag": 5, "mat": 5, "pack": 5, "poles": 5}.items():
             set_value(page, f"gear-{key}-qty", qty)
         page.locator("#trip-guide").check()
-        check(page, "all compatible services", "41 470,00 грн",
-              extra=lambda p: normalized(p.locator("#trip-gear-cost").inner_text()) == "4 470,00 грн")
+        check(page, "all compatible services", "44 080,00 грн",
+              extra=lambda p: normalized(p.locator("#trip-gear-cost").inner_text()) == "7 080,00 грн")
         shot(page, "revised_02_all_services.png")
         result_shot(page, "revised_02_budget.png")
 
         select(page, "transport", "transfer")
         set_value(page, "transport-rate", 4200)
-        check(page, "group transfer is charged once", "44 170,00 грн")
+        check(page, "group transfer is charged once", "46 780,00 грн")
         select(page, "transport", "public")
         set_value(page, "transport-rate", 300)
         select(page, "stay-unit", "tent")
         set_value(page, "stay-qty", 2)
         set_value(page, "stay-rate", "75.50")
-        check(page, "camp billed per tent with decimal tariff", "40 772,00 грн")
+        check(page, "camp billed per tent without assumed capacity", "43 382,00 грн")
         select(page, "stay-unit", "place")
         set_value(page, "stay-qty", 3)
         set_value(page, "stay-rate", "250.25")
-        check(page, "shelter-style place billing", "41 971,50 грн")
+        check(page, "insufficient individual places blocked", invalid=True,
+              extra=lambda p: "щонайменше 5" in p.locator("#trip-stay-qty-error").inner_text())
+        set_value(page, "stay-qty", 5)
+        check(page, "shelter-style place billing", "45 582,50 грн")
         select(page, "stay-unit", "person")
         set_value(page, "stay-rate", 100)
         set_value(page, "people", 11)
-        check(page, "guide capacity for 11 people", "79 870,00 грн")
+        check(page, "guide capacity for 11 people", "82 480,00 грн")
         set_value(page, "people", 5)
         set_value(page, "stay-rate", 0)
-        check(page, "zero paid accommodation tariff allowed", "40 470,00 грн")
+        check(page, "zero paid accommodation tariff allowed", "43 080,00 грн")
         set_value(page, "stay-rate", 100)
 
         for key, value in [("people", "-1"), ("people", "0"), ("people", ""), ("people", "2.5"),
@@ -112,6 +123,15 @@ try:
             set_value(page, key, value)
             check(page, f"invalid {key}={value!r}", invalid=True,
                   extra=lambda p, k=key: p.locator(f"#trip-{k}").get_attribute("aria-invalid") == "true")
+            image_names = {
+                ("people", "-1"): "revised_edge_negative.png",
+                ("people", "99999999999999999999"): "revised_edge_huge.png",
+                ("people", ""): "revised_edge_empty.png",
+                ("people", "2.5"): "revised_edge_fraction.png",
+                ("breakfast", "-4"): "revised_edge_money.png",
+            }
+            if (key, value) in image_names:
+                edge_shot(page, image_names[(key, value)], 200 if key == "breakfast" else 0)
             set_value(page, key, previous)
         shot(page, "revised_03_validation.png") if False else None
 
@@ -132,13 +152,26 @@ try:
         check(page, "one day, zero nights and permitted zero costs", "0,00 грн",
               extra=lambda p: p.locator("#trip-nights").input_value() == "0")
         shot(page, "revised_03_one_day.png")
+        edge_shot(page, "revised_03_one_day_overview.png")
         set_value(page, "gear-tent-qty", 1)
         check(page, "tent rental excluded without overnight stay", "0,00 грн")
         set_value(page, "gear-pack-qty", 1)
-        check(page, "day gear still charged", "90,00 грн")
+        check(page, "one-day gear respects two-day rental minimum", "280,00 грн")
+        set_value(page, "days", 3)
+        set_value(page, "gear-tent-qty", "-3")
+        check(page, "invalid overnight quantity blocks multi-day budget", invalid=True)
+        set_value(page, "days", 1)
+        check(page, "previously invalid overnight quantity ignored after removing nights", "280,00 грн")
+        for key in ["tent", "bag", "mat"]:
+            set_value(page, f"gear-{key}-qty", "-3")
+            check(page, f"hidden invalid {key} quantity ignored without nights", "280,00 грн",
+                  extra=lambda p, k=key: p.locator(f"#trip-gear-{k}-qty").get_attribute("aria-invalid") == "false")
         for n in [2, 3, 1, 4, 1, 3]:
             set_value(page, "days", n)
-        check(page, "rapid parameter changes", "1 030,00 грн")
+        check(page, "hidden invalid quantities revalidated when nights return", invalid=True)
+        for key in ["tent", "bag", "mat"]:
+            set_value(page, f"gear-{key}-qty", 0)
+        check(page, "rapid parameter changes", "820,00 грн")
         for width in [320, 375, 768, 1440]:
             page.set_viewport_size({"width": width, "height": 900})
             page.wait_for_timeout(100)
