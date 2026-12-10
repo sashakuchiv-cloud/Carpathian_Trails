@@ -1,0 +1,276 @@
+{
+  "checked_utc": "2026-12-10T18:50:52.394032+00:00",
+  "cases": [
+    {
+      "name": "initial concrete budget",
+      "actual": "2 200,00 грн",
+      "expected": "2 200,00 грн",
+      "pass": true
+    },
+    {
+      "name": "all compatible services",
+      "actual": "44 080,00 грн",
+      "expected": "44 080,00 грн",
+      "pass": true
+    },
+    {
+      "name": "group transfer is charged once",
+      "actual": "46 780,00 грн",
+      "expected": "46 780,00 грн",
+      "pass": true
+    },
+    {
+      "name": "camp billed per tent without assumed capacity",
+      "actual": "43 382,00 грн",
+      "expected": "43 382,00 грн",
+      "pass": true
+    },
+    {
+      "name": "insufficient individual places blocked",
+      "actual": "—",
+      "expected": "—",
+      "pass": true
+    },
+    {
+      "name": "shelter-style place billing",
+      "actual": "45 582,50 грн",
+      "expected": "45 582,50 грн",
+      "pass": true
+    },
+    {
+      "name": "guide capacity for 11 people",
+      "actual": "82 480,00 грн",
+      "expected": "82 480,00 грн",
+      "pass": true
+    },
+    {
+      "name": "zero paid accommodation tariff allowed",
+      "actual": "43 080,00 грн",
+      "expected": "43 080,00 грн",
+      "pass": true
+    },
+    {
+      "name": "invalid people='-1'",
+      "actual": "—",
+      "expected": "—",
+      "pass": true
+    },
+    {
+      "name": "invalid people='0'",
+      "actual": "—",
+      "expected": "—",
+      "pass": true
+    },
+    {
+      "name": "invalid people=''",
+      "actual": "—",
+      "expected": "—",
+      "pass": true
+    },
+    {
+      "name": "invalid people='2.5'",
+      "actual": "—",
+      "expected": "—",
+      "pass": true
+    },
+    {
+      "name": "invalid people='99999999999999999999'",
+      "actual": "—",
+      "expected": "—",
+      "pass": true
+    },
+    {
+      "name": "invalid days='-2'",
+      "actual": "—",
+      "expected": "—",
+      "pass": true
+    },
+    {
+      "name": "invalid days='0'",
+      "actual": "—",
+      "expected": "—",
+      "pass": true
+    },
+    {
+      "name": "invalid days=''",
+      "actual": "—",
+      "expected": "—",
+      "pass": true
+    },
+    {
+      "name": "invalid days='1.5'",
+      "actual": "—",
+      "expected": "—",
+      "pass": true
+    },
+    {
+      "name": "invalid breakfast='-4'",
+      "actual": "—",
+      "expected": "—",
+      "pass": true
+    },
+    {
+      "name": "invalid breakfast=''",
+      "actual": "—",
+      "expected": "—",
+      "pass": true
+    },
+    {
+      "name": "invalid breakfast='1e309'",
+      "actual": "—",
+      "expected": "—",
+      "pass": true
+    },
+    {
+      "name": "invalid breakfast='0.001'",
+      "actual": "—",
+      "expected": "—",
+      "pass": true
+    },
+    {
+      "name": "invalid gear-tent-qty='2.5'",
+      "actual": "—",
+      "expected": "—",
+      "pass": true
+    },
+    {
+      "name": "invalid select route",
+      "actual": "—",
+      "expected": "—",
+      "pass": true
+    },
+    {
+      "name": "invalid select food",
+      "actual": "—",
+      "expected": "—",
+      "pass": true
+    },
+    {
+      "name": "invalid select stay",
+      "actual": "—",
+      "expected": "—",
+      "pass": true
+    },
+    {
+      "name": "invalid select transport",
+      "actual": "—",
+      "expected": "—",
+      "pass": true
+    },
+    {
+      "name": "invalid select stay-unit",
+      "actual": "—",
+      "expected": "—",
+      "pass": true
+    },
+    {
+      "name": "one day, zero nights and permitted zero costs",
+      "actual": "0,00 грн",
+      "expected": "0,00 грн",
+      "pass": true
+    },
+    {
+      "name": "tent rental excluded without overnight stay",
+      "actual": "0,00 грн",
+      "expected": "0,00 грн",
+      "pass": true
+    },
+    {
+      "name": "one-day gear respects two-day rental minimum",
+      "actual": "280,00 грн",
+      "expected": "280,00 грн",
+      "pass": true
+    },
+    {
+      "name": "invalid overnight quantity blocks multi-day budget",
+      "actual": "—",
+      "expected": "—",
+      "pass": true
+    },
+    {
+      "name": "previously invalid overnight quantity ignored after removing nights",
+      "actual": "280,00 грн",
+      "expected": "280,00 грн",
+      "pass": true
+    },
+    {
+      "name": "hidden invalid tent quantity ignored without nights",
+      "actual": "280,00 грн",
+      "expected": "280,00 грн",
+      "pass": true
+    },
+    {
+      "name": "hidden invalid bag quantity ignored without nights",
+      "actual": "280,00 грн",
+      "expected": "280,00 грн",
+      "pass": true
+    },
+    {
+      "name": "hidden invalid mat quantity ignored without nights",
+      "actual": "280,00 грн",
+      "expected": "280,00 грн",
+      "pass": true
+    },
+    {
+      "name": "hidden invalid quantities revalidated when nights return",
+      "actual": "—",
+      "expected": "—",
+      "pass": true
+    },
+    {
+      "name": "rapid parameter changes",
+      "actual": "820,00 грн",
+      "expected": "820,00 грн",
+      "pass": true
+    },
+    {
+      "name": "responsive 320",
+      "pass": true,
+      "horizontal_overflow": false
+    },
+    {
+      "name": "responsive 375",
+      "pass": true,
+      "horizontal_overflow": false
+    },
+    {
+      "name": "responsive 768",
+      "pass": true,
+      "horizontal_overflow": false
+    },
+    {
+      "name": "responsive 1440",
+      "pass": true,
+      "horizontal_overflow": false
+    },
+    {
+      "name": "Lab 12 calculator regression",
+      "actual": "2 200,00 грн",
+      "expected": "2 200,00 грн",
+      "pass": true
+    },
+    {
+      "name": "Lab 12 route cards preserved",
+      "pass": true
+    }
+  ],
+  "page_errors": [],
+  "console_errors": [],
+  "screenshots": [
+    "revised_01_default.png",
+    "revised_01_budget.png",
+    "revised_01_overview.png",
+    "revised_02_all_services.png",
+    "revised_02_budget.png",
+    "revised_edge_negative.png",
+    "revised_edge_empty.png",
+    "revised_edge_fraction.png",
+    "revised_edge_huge.png",
+    "revised_edge_money.png",
+    "revised_03_one_day.png",
+    "revised_03_one_day_overview.png",
+    "revised_04_width_375.png",
+    "revised_05_mobile_viewport.png",
+    "revised_04_width_1440.png"
+  ]
+}

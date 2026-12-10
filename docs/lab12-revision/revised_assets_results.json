@@ -1,0 +1,58 @@
+{
+  "checked_utc": "2026-12-10T18:51:35.957153+00:00",
+  "checks": {
+    "calculator_js_identical_to_final_lab11": true,
+    "standalone_lab12_html_identical_to_deployed_source": true,
+    "standalone_lab12_css_identical_to_deployed_source": true,
+    "local_tailwind_link": true,
+    "rebuilt_three_column_class": true,
+    "responsive_image_markup": true,
+    "calculator_aria_validation": true,
+    "responsive_viewport": true,
+    "slider_gallery_mobile_menu_markup": true,
+    "optimized_webp_images": true,
+    "valid_svg_assets": true,
+    "qr_targets_current_lab12_pages": true
+  },
+  "webp": {
+    "karpaty-hero-1376.webp": {
+      "format": "WEBP",
+      "size_px": [
+        1376,
+        768
+      ],
+      "bytes": 39888
+    },
+    "karpaty-hero-688.webp": {
+      "format": "WEBP",
+      "size_px": [
+        688,
+        384
+      ],
+      "bytes": 15754
+    }
+  },
+  "svg": {
+    "borzhava.svg": {
+      "bytes": 694,
+      "root_tag": "{http://www.w3.org/2000/svg}svg"
+    },
+    "logo.svg": {
+      "bytes": 83628,
+      "root_tag": "{http://www.w3.org/2000/svg}svg"
+    },
+    "pip-ivan.svg": {
+      "bytes": 827,
+      "root_tag": "{http://www.w3.org/2000/svg}svg"
+    },
+    "shypit.svg": {
+      "bytes": 846,
+      "root_tag": "{http://www.w3.org/2000/svg}svg"
+    },
+    "synevyr.svg": {
+      "bytes": 856,
+      "root_tag": "{http://www.w3.org/2000/svg}svg"
+    }
+  },
+  "qr_decoded_url": "https://sashakuchiv-cloud.github.io/Carpathian_Trails/lab12/"
+}
