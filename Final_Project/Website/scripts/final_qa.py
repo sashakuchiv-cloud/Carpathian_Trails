@@ -145,7 +145,7 @@ try:
             check(f"Generated image {Path(src).name} HTTP",200,context.request.get(base+src).status)
 
         for name in ("index.html","routes.html","planner.html","about.html","contact.html","privacy.html"):
-            for width in (320,375,390,768,1024,1440):
+            for width in (320,375,390,768,1024,1280,1440,1920):
                 page.set_viewport_size({"width":width,"height":850})
                 response=page.goto(base+name,wait_until="domcontentloaded")
                 check(f"{name} HTTP at {width}",200,response.status)

@@ -28,6 +28,7 @@ RUN = os.environ.get("FINAL_RUN", "https://github.com/sashakuchiv-cloud/Carpathi
 qa = json.loads((EVIDENCE / "final_qa_results.json").read_text(encoding="utf-8"))
 reg = json.loads((EVIDENCE / "calculator_regression_results.json").read_text(encoding="utf-8"))
 lh = json.loads((EVIDENCE / "lighthouse_final_summary.json").read_text(encoding="utf-8"))
+ux = json.loads((EVIDENCE / "ux_visual_audit.json").read_text(encoding="utf-8"))
 published = json.loads((EVIDENCE / "published_verification.json").read_text(encoding="utf-8"))
 assert qa["cases"] and all(c["passed"] for c in qa["cases"])
 assert not qa["page_errors"] and not qa["console_errors"]
@@ -148,6 +149,7 @@ figure("final-gallery-open.png", "Третє оригінальне зображ
 
 h("4. Тестування та аудит")
 p(f"Повторний запуск у Chromium: {sum(c['passed'] for c in qa['cases'])}/{len(qa['cases'])} браузерних сценаріїв, {sum(c['pass'] for c in reg['cases'])}/{len(reg['cases'])} регресійних сценаріїв калькулятора; помилок сторінки {len(qa['page_errors'])}, консольних помилок {len(qa['console_errors'])}. Вимірювання проведено {qa['checked_utc']} (UTC). Перевірені ширини 320, 375, 390, 768, 1024 і 1440 px. Фізичні смартфони, Safari та Samsung Internet не тестувалися в цьому середовищі.")
+p(f"Після UX-правок окремо проведено геометричний браузерний аудит: {sum(c['passed'] for c in ux['cases'])}/{len(ux['cases'])} перевірок для шести сторінок, восьми ширин 320–1920 px і двох тем; горизонтального переповнення, зсуву select за межі поля, зламаних зображень та JS-помилок не виявлено. Деталі: Evidence/ux_visual_audit.json. У цьому локальному запуску повний сценарій Swiper/Fancybox не підтверджено: CDN не розв’язався через DNS (ERR_NAME_NOT_RESOLVED). Код цих компонентів не змінювався; їхні попередні перевірки залишаються історичними.")
 selected = [c for c in qa["cases"] if any(word in c["name"].lower() for word in ("filter","theme","download","contact","image","mobile","gallery","slider","json","console","navigation","overflow"))][:22]
 selected += [c for c in qa["cases"] if "Reduced motion" in c["name"]]
 table(["Сценарій", "Очікувано", "Фактично / статус"],[(c["name"],str(c["expected"]),str(c["actual"])+(" — пройдено" if c["passed"] else " — збій")) for c in selected])
