@@ -1,0 +1,236 @@
+{
+  "route-hoverla": {
+    "original": "exec-2b2819d8-8969-4a0c-bb76-f18397f4faed.png",
+    "sha256": "d2149ca60e5c7969ac826846e1b19e2455c44c380ed71039a5df85586ee1defc",
+    "outputs": [
+      {
+        "path": "Website/assets/images/generated/route-hoverla-640.webp",
+        "size_bytes": 53878,
+        "width": 640,
+        "height": 426
+      },
+      {
+        "path": "Website/assets/images/generated/route-hoverla-1200.webp",
+        "size_bytes": 165446,
+        "width": 1200,
+        "height": 800
+      }
+    ]
+  },
+  "route-borzhava": {
+    "original": "exec-399bee33-4ba1-49f1-9e0d-cedc0052b79f.png",
+    "sha256": "67d96f5f5f441584a279841e98a32016d78e4543146140d89554e4a90ceab361",
+    "outputs": [
+      {
+        "path": "Website/assets/images/generated/route-borzhava-640.webp",
+        "size_bytes": 69120,
+        "width": 640,
+        "height": 426
+      },
+      {
+        "path": "Website/assets/images/generated/route-borzhava-1200.webp",
+        "size_bytes": 225060,
+        "width": 1200,
+        "height": 800
+      }
+    ]
+  },
+  "route-synevyr": {
+    "original": "exec-32f42370-a40a-45bf-9b8d-610ccbc72e5c.png",
+    "sha256": "9d365befb88ccfdcbf8dc84266698303994ebb30c1f44b50233b0d8a9402728a",
+    "outputs": [
+      {
+        "path": "Website/assets/images/generated/route-synevyr-640.webp",
+        "size_bytes": 54194,
+        "width": 640,
+        "height": 426
+      },
+      {
+        "path": "Website/assets/images/generated/route-synevyr-1200.webp",
+        "size_bytes": 165420,
+        "width": 1200,
+        "height": 800
+      }
+    ]
+  },
+  "route-shypit": {
+    "original": "exec-eeb67a06-f08c-4019-946b-4b0079b6d5a1.png",
+    "sha256": "2247602db1a61e1b6adc00dfdcc6bbef57778ee79b65940ee11035baf544a7ec",
+    "outputs": [
+      {
+        "path": "Website/assets/images/generated/route-shypit-640.webp",
+        "size_bytes": 88552,
+        "width": 640,
+        "height": 426
+      },
+      {
+        "path": "Website/assets/images/generated/route-shypit-1200.webp",
+        "size_bytes": 258888,
+        "width": 1200,
+        "height": 800
+      }
+    ]
+  },
+  "route-pip-ivan": {
+    "original": "exec-7da1dca9-5279-472d-9817-0d58e9416368.png",
+    "sha256": "647ad555a089c5c7e7e9f112cadfb9a14986332927d66971a5a17b6611d771b2",
+    "outputs": [
+      {
+        "path": "Website/assets/images/generated/route-pip-ivan-640.webp",
+        "size_bytes": 65700,
+        "width": 640,
+        "height": 426
+      },
+      {
+        "path": "Website/assets/images/generated/route-pip-ivan-1200.webp",
+        "size_bytes": 207138,
+        "width": 1200,
+        "height": 800
+      }
+    ]
+  },
+  "slider-hoverla": {
+    "original": "exec-569e4fc6-472e-4afa-9506-c624401691a4.png",
+    "sha256": "66de4b23b2d320d762560ab45603b43768a3d689a7f5d7f241cedb30ee3be77d",
+    "outputs": [
+      {
+        "path": "Website/assets/images/generated/slider-hoverla-640.webp",
+        "size_bytes": 60870,
+        "width": 640,
+        "height": 426
+      },
+      {
+        "path": "Website/assets/images/generated/slider-hoverla-1200.webp",
+        "size_bytes": 192642,
+        "width": 1200,
+        "height": 800
+      }
+    ]
+  },
+  "slider-borzhava": {
+    "original": "exec-f52da786-7e97-49b6-a52a-816824579073.png",
+    "sha256": "59bd48b2c5a404a5a22bc4b92a4568b0413bf1ed4da7b2baceb3245592a4862d",
+    "outputs": [
+      {
+        "path": "Website/assets/images/generated/slider-borzhava-640.webp",
+        "size_bytes": 63624,
+        "width": 640,
+        "height": 426
+      },
+      {
+        "path": "Website/assets/images/generated/slider-borzhava-1200.webp",
+        "size_bytes": 209802,
+        "width": 1200,
+        "height": 800
+      }
+    ]
+  },
+  "slider-synevyr": {
+    "original": "exec-ca51d712-e27b-463a-a364-17b57268042c.png",
+    "sha256": "cba88f27ee674b6ce6cbd5b793d8b64fa589868303c4d3ba835402188341fc81",
+    "outputs": [
+      {
+        "path": "Website/assets/images/generated/slider-synevyr-640.webp",
+        "size_bytes": 69372,
+        "width": 640,
+        "height": 426
+      },
+      {
+        "path": "Website/assets/images/generated/slider-synevyr-1200.webp",
+        "size_bytes": 199042,
+        "width": 1200,
+        "height": 800
+      }
+    ]
+  },
+  "slider-shypit": {
+    "original": "exec-38baee43-975e-43af-ab8f-1e1d5d4c52ec.png",
+    "sha256": "a9f29399fbab3c2ccb8779d073e9505e9d0181c474c84dec8dd68cc11f2daa25",
+    "outputs": [
+      {
+        "path": "Website/assets/images/generated/slider-shypit-640.webp",
+        "size_bytes": 92970,
+        "width": 640,
+        "height": 426
+      },
+      {
+        "path": "Website/assets/images/generated/slider-shypit-1200.webp",
+        "size_bytes": 284210,
+        "width": 1200,
+        "height": 800
+      }
+    ]
+  },
+  "slider-pip-ivan": {
+    "original": "exec-053fe8ac-085b-45a9-8f78-350c2b9e2a89.png",
+    "sha256": "867e4230b009de97aa1dd978840d1481e83cb552ecee695af4168b94171b6af2",
+    "outputs": [
+      {
+        "path": "Website/assets/images/generated/slider-pip-ivan-640.webp",
+        "size_bytes": 66240,
+        "width": 640,
+        "height": 426
+      },
+      {
+        "path": "Website/assets/images/generated/slider-pip-ivan-1200.webp",
+        "size_bytes": 200542,
+        "width": 1200,
+        "height": 800
+      }
+    ]
+  },
+  "gallery-sunrise": {
+    "original": "exec-79209d0a-cc64-4f0e-9afb-aca73d35042e.png",
+    "sha256": "c30485aa7012305917db9122f0255eb823297b9f4776acaabdf57b2c8200e5fb",
+    "outputs": [
+      {
+        "path": "Website/assets/images/generated/gallery-sunrise-640.webp",
+        "size_bytes": 42858,
+        "width": 640,
+        "height": 426
+      },
+      {
+        "path": "Website/assets/images/generated/gallery-sunrise-1200.webp",
+        "size_bytes": 130396,
+        "width": 1200,
+        "height": 800
+      }
+    ]
+  },
+  "gallery-camp": {
+    "original": "exec-f9723eb9-ebf2-43cc-b308-fba3fcdf4892.png",
+    "sha256": "21828e3953a89a15d8e3ba368226a80cd81a927b9cdd486e08134ca644e63dc1",
+    "outputs": [
+      {
+        "path": "Website/assets/images/generated/gallery-camp-640.webp",
+        "size_bytes": 38942,
+        "width": 640,
+        "height": 426
+      },
+      {
+        "path": "Website/assets/images/generated/gallery-camp-1200.webp",
+        "size_bytes": 120144,
+        "width": 1200,
+        "height": 800
+      }
+    ]
+  },
+  "gallery-forest": {
+    "original": "exec-706eae79-339c-42de-8c40-69dd27a8c258.png",
+    "sha256": "96c329993b438d2d5e35b18a94457373a4f56641cb02f332f9c0220b9131f9ee",
+    "outputs": [
+      {
+        "path": "Website/assets/images/generated/gallery-forest-640.webp",
+        "size_bytes": 98814,
+        "width": 640,
+        "height": 426
+      },
+      {
+        "path": "Website/assets/images/generated/gallery-forest-1200.webp",
+        "size_bytes": 296224,
+        "width": 1200,
+        "height": 800
+      }
+    ]
+  }
+}

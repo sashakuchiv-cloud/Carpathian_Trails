@@ -1,0 +1,50 @@
+name: Final project build and browser QA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Final_Project/**'
+      - 'netlify.toml'
+      - '.github/workflows/final-project-ci.yml'
+  pull_request:
+    paths:
+      - 'Final_Project/**'
+      - 'netlify.toml'
+      - '.github/workflows/final-project-ci.yml'
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Final_Project/Website
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7.0.1
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: Final_Project/Website/package-lock.json
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Install frontend dependencies
+        run: npm ci
+      - name: Build Tailwind CSS
+        run: npm run build
+      - name: Verify CSS was committed
+        run: git diff --exit-code -- css/tailwind.min.css
+      - name: Check site resources and HTML
+        run: npm run check
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install playwright==1.65.2
+          python -m playwright install --with-deps chromium
+      - name: Run calculator regression
+        run: python scripts/calculator_regression.py
+      - name: Run final site browser QA
+        run: python scripts/final_qa.py

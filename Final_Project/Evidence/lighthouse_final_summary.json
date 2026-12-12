@@ -1,0 +1,86 @@
+{
+  "checked_utc": "2026-12-12T12:50:23.224686+00:00",
+  "settings": "Lighthouse 13.7.0, mobile 412×823, deviceScaleFactor 1.75, simulated throttling",
+  "pages": {
+    "index.html": {
+      "scores": {
+        "performance": 96,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": "1.8 s",
+        "largest-contentful-paint": "2.1 s",
+        "total-blocking-time": "170 ms",
+        "cumulative-layout-shift": "0.008"
+      },
+      "json": "lighthouse_index.report.json",
+      "html": "lighthouse_index.report.html"
+    },
+    "routes.html": {
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": "1.4 s",
+        "largest-contentful-paint": "1.4 s",
+        "total-blocking-time": "10 ms",
+        "cumulative-layout-shift": "0"
+      },
+      "json": "lighthouse_routes.report.json",
+      "html": "lighthouse_routes.report.html"
+    },
+    "planner.html": {
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": "1.6 s",
+        "largest-contentful-paint": "1.6 s",
+        "total-blocking-time": "0 ms",
+        "cumulative-layout-shift": "0"
+      },
+      "json": "lighthouse_planner.report.json",
+      "html": "lighthouse_planner.report.html"
+    },
+    "about.html": {
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": "1.4 s",
+        "largest-contentful-paint": "1.4 s",
+        "total-blocking-time": "0 ms",
+        "cumulative-layout-shift": "0.053"
+      },
+      "json": "lighthouse_about.report.json",
+      "html": "lighthouse_about.report.html"
+    },
+    "contact.html": {
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": "1.4 s",
+        "largest-contentful-paint": "1.4 s",
+        "total-blocking-time": "0 ms",
+        "cumulative-layout-shift": "0"
+      },
+      "json": "lighthouse_contact.report.json",
+      "html": "lighthouse_contact.report.html"
+    }
+  }
+}

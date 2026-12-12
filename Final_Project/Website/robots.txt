@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sashakuchiv-cloud.github.io/Carpathian_Trails/Final_Project/Website/sitemap.xml

@@ -1,0 +1,72 @@
+<!doctype html><html lang="uk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакти — Зелені стежки Карпат</title><meta name="description" content="Поставте запитання про туристичний кошторис через валідовану форму зворотного зв’язку."><meta name="theme-color" content="#1f6b4f">
+    <link rel="canonical" href="https://sashakuchiv-cloud.github.io/Carpathian_Trails/Final_Project/Website/contact.html"><meta property="og:type" content="website"><meta property="og:title" content="Контакти — Зелені стежки Карпат"><meta property="og:description" content="Поставте запитання про туристичний кошторис через валідовану форму зворотного зв’язку."><meta property="og:image" content="https://sashakuchiv-cloud.github.io/Carpathian_Trails/Final_Project/Website/assets/images/generated/gallery-sunrise-1200.webp"><meta property="og:url" content="https://sashakuchiv-cloud.github.io/Carpathian_Trails/Final_Project/Website/contact.html">
+    <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg"><script src="js/theme-init.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/tailwind.min.css"><link rel="stylesheet" href="css/style.css"><script src="js/theme.js" defer></script><script src="js/main.js" defer></script><script src="js/validation.js" defer></script></head><body id="top"><a class="skip-link" href="#content">Перейти до основного вмісту</a><header class="site-header"><div class="container header-inner flex items-center justify-between gap-4">
+      <a class="brand" href="index.html" aria-label="Зелені стежки Карпат — головна"><img src="assets/images/logo.svg" alt="" width="40" height="40"><span>Зелені стежки <strong>Карпат</strong></span></a>
+      <nav class="main-nav hidden lg:block" aria-label="Основна навігація"><ul class="flex items-center gap-4"><li><a href="index.html">Головна</a></li><li><a href="routes.html">Маршрути</a></li><li><a href="planner.html">Планування</a></li><li><a href="about.html">Про нас</a></li><li><a href="contact.html" aria-current="page">Контакти</a></li></ul></nav>
+      <button class="theme-toggle" type="button" aria-label="Увімкнути темну тему" aria-pressed="false"><span aria-hidden="true">☾</span></button>
+      <button class="menu-toggle inline-flex lg:hidden items-center justify-center rounded-lg" type="button" aria-label="Відкрити меню" aria-controls="mobile-navigation" aria-expanded="false"><span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
+    </div><nav class="mobile-nav lg:hidden" id="mobile-navigation" aria-label="Мобільна навігація" hidden><ul class="container grid grid-cols-1 gap-1 py-3"><li><a href="index.html">Головна</a></li><li><a href="routes.html">Маршрути</a></li><li><a href="planner.html">Планування</a></li><li><a href="about.html">Про нас</a></li><li><a href="contact.html" aria-current="page">Контакти</a></li></ul></nav></header><main id="content"><section class="section subpage"><div class="container"><p class="eyebrow">Зворотний зв’язок</p><h1>Поставте запитання</h1><p class="subpage-lead">Напишіть про калькулятор, джерела тарифів чи помилку на сайті. Це навчальний проєкт; бронювання тут не приймаються.</p><p>Пряма адреса: <a href="mailto:sashakuchiv@gmail.com">sashakuchiv@gmail.com</a></p></div></section><section class="section contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="container">
+          <div class="section-intro">
+            <p class="eyebrow">Зворотний зв’язок</p>
+            <h2 id="contact-title">Поділіться запитанням про мандрівку</h2>
+            <p>Заповніть форму: після перевірки відкриється лист до <a href="mailto:sashakuchiv@gmail.com">sashakuchiv@gmail.com</a>. Перегляньте його й підтвердьте надсилання у своєму поштовому застосунку.</p>
+          </div>
+
+          <form class="feedback-form mx-auto w-full max-w-4xl rounded-2xl p-5 sm:p-8" id="feedbackForm" novalidate>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+              <div class="form-field">
+                <label for="username">Ім’я <span aria-hidden="true">*</span></label>
+                <input class="form-control w-full min-h-12 rounded-lg border px-4 py-3 transition-colors" type="text" id="username" name="username" autocomplete="name" minlength="2" maxlength="80" required aria-invalid="false" aria-describedby="usernameHint usernameError" />
+                <p class="form-hint" id="usernameHint">Від 2 до 80 символів; літери, пробіл, дефіс або апостроф.</p>
+                <p class="form-error" id="usernameError" aria-live="polite" hidden></p>
+              </div>
+              <div class="form-field">
+                <label for="email">Електронна пошта <span aria-hidden="true">*</span></label>
+                <input class="form-control w-full min-h-12 rounded-lg border px-4 py-3 transition-colors" type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required aria-invalid="false" aria-describedby="emailHint emailError" />
+                <p class="form-hint" id="emailHint">Наприклад, user@example.com.</p>
+                <p class="form-error" id="emailError" aria-live="polite" hidden></p>
+              </div>
+              <div class="form-field md:col-span-2">
+                <label for="phone">Номер телефону <span aria-hidden="true">*</span></label>
+                <input class="form-control w-full min-h-12 rounded-lg border px-4 py-3 transition-colors" type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="13" required aria-invalid="false" aria-describedby="phoneHint phoneError" />
+                <p class="form-hint" id="phoneHint">Строгий формат: +380501234567, без пробілів і дужок.</p>
+                <p class="form-error" id="phoneError" aria-live="polite" hidden></p>
+              </div>
+              <div class="form-field md:col-span-2">
+                <label for="message">Повідомлення <span aria-hidden="true">*</span></label>
+                <textarea class="form-control w-full rounded-lg border px-4 py-3 transition-colors" id="message" name="message" rows="6" minlength="10" maxlength="2000" required aria-invalid="false" aria-describedby="messageHint messageError"></textarea>
+                <p class="form-hint" id="messageHint">Від 10 до 2000 символів. Не вказуйте чутливі дані.</p>
+                <p class="form-error" id="messageError" aria-live="polite" hidden></p>
+              </div>
+              <div class="form-field form-agreement md:col-span-2">
+                <div class="agreement-row flex items-start gap-3">
+                  <input class="agreement-control mt-1 h-5 w-5 rounded border transition-colors" type="checkbox" id="agreement" name="agreement" value="yes" required aria-invalid="false" aria-describedby="agreementError" />
+                  <label for="agreement">Погоджуюся з <a href="privacy.html" target="_blank" rel="noopener noreferrer">політикою конфіденційності</a> та відкриттям листа з введеними даними <span aria-hidden="true">*</span></label>
+                </div>
+                <p class="form-error" id="agreementError" aria-live="polite" hidden></p>
+              </div>
+            </div>
+            <div class="form-actions flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mt-6">
+              <p>Поля із <span aria-hidden="true">*</span> обов’язкові. Потрібен налаштований поштовий застосунок.</p>
+              <button class="button button-primary form-submit w-full sm:w-auto min-h-12 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174f9b]" type="submit" disabled>Підготувати лист</button>
+            </div>
+            <p class="form-status" id="feedbackStatus" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+      </section>
+
+      </main><dialog class="feedback-dialog rounded-2xl p-6 sm:p-8" id="feedbackSuccessDialog" aria-labelledby="feedbackDialogTitle" aria-describedby="feedbackDialogDescription">
+      <h2 id="feedbackDialogTitle">Лист підготовлено</h2>
+      <p id="feedbackDialogDescription">Браузер спробував відкрити поштовий застосунок. Якщо він відкрився, перевірте лист і підтвердьте надсилання. Це повідомлення не підтверджує доставку.</p>
+      <button class="button button-primary min-h-12 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174f9b]" type="button" id="feedbackDialogClose" autofocus>Закрити</button>
+    </dialog>
+
+    <footer class="site-footer"><div class="container footer-inner grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="footer-column"><a class="footer-brand" href="index.html">Зелені стежки Карпат</a><p>Навчальна платформа для уважного планування мандрівок Карпатами.</p></div>
+      <nav class="footer-column" aria-label="Навігація в підвалі"><h2>Розділи</h2><ul><li><a href="index.html">Головна</a></li><li><a href="routes.html">Маршрути</a></li><li><a href="planner.html">Кошторис</a></li><li><a href="about.html">Про нас</a></li><li><a href="contact.html">Контакти</a></li></ul></nav>
+      <div class="footer-column"><h2>Перед виходом</h2><p>Перевірте актуальний трек, прогноз погоди, правила відвідування та ціни.</p><a href="PRICE_SOURCES.md">Джерела тарифів</a><br><a href="privacy.html">Конфіденційність</a></div>
+    </div><div class="container footer-bottom">Навчальний проєкт · © 2026</div></footer></body></html>

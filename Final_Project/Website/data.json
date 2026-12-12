@@ -1,0 +1,32 @@
+[
+  {
+    "id": "hoverla", "name": "Стежка до Говерли", "region": "Івано-Франківщина", "regionId": "ivano-frankivsk", "location": "Чорногора", "difficulty": "hard", "days": 1, "type": "summit",
+    "description": "Напрямок до найвищої вершини України для підготовленої групи. Перевірте доступність маршруту та актуальний трек перед виходом.",
+    "gear": "Трекінгове взуття, дощовик, навігація, запас води.",
+    "image": "assets/images/generated/route-hoverla-1200.webp", "imageSmall": "assets/images/generated/route-hoverla-640.webp", "alt": "Художня ШІ-ілюстрація стежки на зеленому карпатському хребті"
+  },
+  {
+    "id": "borzhava", "name": "Полонина Боржава", "region": "Закарпаття", "regionId": "zakarpattia", "location": "Боржавський хребет", "difficulty": "medium", "days": 2, "type": "ridge",
+    "description": "Відкриті полонини та довгі краєвиди. Уточніть місце дозволеної ночівлі та прогноз вітру.",
+    "gear": "Захист від вітру, навігація, спальне спорядження за потреби.",
+    "image": "assets/images/generated/route-borzhava-1200.webp", "imageSmall": "assets/images/generated/route-borzhava-640.webp", "alt": "Художня ШІ-ілюстрація зелених хвилястих хребтів Боржави"
+  },
+  {
+    "id": "synevyr", "name": "Озеро Синевир", "region": "Закарпаття", "regionId": "zakarpattia", "location": "Синевир", "difficulty": "easy", "days": 1, "type": "lake",
+    "description": "Прогулянка в лісовому озерному районі. Перед поїздкою перевірте правила відвідування національного парку.",
+    "gear": "Зручне взуття, дощовик, вода.",
+    "image": "assets/images/generated/route-synevyr-1200.webp", "imageSmall": "assets/images/generated/route-synevyr-640.webp", "alt": "Художня ШІ-ілюстрація гірського озера серед хвойного лісу"
+  },
+  {
+    "id": "shypit", "name": "Водоспад Шипіт", "region": "Закарпаття", "regionId": "zakarpattia", "location": "Пилипець", "difficulty": "easy", "days": 1, "type": "waterfall",
+    "description": "Лісовий напрямок до водоспаду. Врахуйте слизьке каміння й актуальні правила відвідування.",
+    "gear": "Взуття з неслизькою підошвою, дощовик, вода.",
+    "image": "assets/images/generated/route-shypit-1200.webp", "imageSmall": "assets/images/generated/route-shypit-640.webp", "alt": "Художня ШІ-ілюстрація водоспаду серед моху та лісу"
+  },
+  {
+    "id": "pip-ivan", "name": "Піп Іван", "region": "Івано-Франківщина", "regionId": "ivano-frankivsk", "location": "Чорногора", "difficulty": "hard", "days": 2, "type": "summit",
+    "description": "Гірський напрямок до кам’яної обсерваторії. Потрібні підготовка, перевірка погоди та реального маршруту.",
+    "gear": "Трекінгове взуття, теплий шар, навігація, захист від опадів.",
+    "image": "assets/images/generated/route-pip-ivan-1200.webp", "imageSmall": "assets/images/generated/route-pip-ivan-640.webp", "alt": "Художня ШІ-ілюстрація хребта з обсерваторією на далекій вершині"
+  }
+]
