@@ -243,7 +243,9 @@
   </form>
   <aside class="calculator-result rounded-2xl p-5 sm:p-8" aria-label="Детальний кошторис"><p class="calculator-result-label">Бюджет усієї групи</p><output id="trip-total" aria-live="polite" aria-atomic="true">—</output><p class="calculator-result-status" id="trip-status" role="status" aria-live="polite"></p>
     <dl class="calculator-breakdown"><div><dt>Харчування<small id="trip-food-formula"></small></dt><dd id="trip-food-cost">—</dd></div><div><dt>Проживання<small id="trip-stay-formula"></small></dt><dd id="trip-stay-cost">—</dd></div><div><dt>Транспорт<small id="trip-transport-formula"></small></dt><dd id="trip-transport-cost">—</dd></div><div><dt>Оренда спорядження<small id="trip-gear-formula"></small></dt><dd id="trip-gear-cost">—</dd></div><div><dt>Послуги гіда<small id="trip-guide-formula"></small></dt><dd id="trip-guide-cost">—</dd></div></dl>
-    <div class="calculator-averages"><div><span>На одну особу</span><strong id="trip-per-person">—</strong></div><div><span>На одну особу за день</span><strong id="trip-per-day">—</strong></div></div><p class="calculator-disclaimer">Орієнтир для планування, не пропозиція бронювання. Перевірте доступність маршруту й остаточні ціни перед поїздкою. <a href="PRICE_SOURCES.md">Джерела та одиниці тарифікації</a>.</p>
+    <div class="calculator-averages"><div><span>На одну особу</span><strong id="trip-per-person">—</strong></div><div><span>На одну особу за день</span><strong id="trip-per-day">—</strong></div></div>
+    <div class="budget-save"><button class="button button-primary w-full min-h-12" type="button" id="trip-save-budget" disabled>Зберегти кошторис у файл</button><p class="calculator-hint" id="trip-save-status" role="status" aria-live="polite"></p><p class="calculator-hint" id="trip-last-saved"></p></div>
+    <p class="calculator-disclaimer">Орієнтир для планування, не пропозиція бронювання. Перевірте доступність маршруту й остаточні ціни перед поїздкою. <a href="PRICE_SOURCES.md">Джерела та одиниці тарифікації</a>.</p>
   </aside></div></div></section>
 
       <section class="section about" id="about" aria-labelledby="about-title">
@@ -389,9 +391,9 @@
       <section class="section contact-section" id="contact" aria-labelledby="contact-title">
         <div class="container">
           <div class="section-intro">
-            <p class="eyebrow">Навчальна форма зворотного зв’язку</p>
+            <p class="eyebrow">Зворотний зв’язок</p>
             <h2 id="contact-title">Поділіться запитанням про мандрівку</h2>
-            <p>Спробуйте форму та перевірку полів. Це демонстрація: введені дані не надсилаються і не зберігаються.</p>
+            <p>Заповніть форму: після перевірки відкриється лист до <a href="mailto:sashakuchiv@gmail.com">sashakuchiv@gmail.com</a>. Перегляньте його й підтвердьте надсилання у своєму поштовому застосунку.</p>
           </div>
 
           <form class="feedback-form mx-auto w-full max-w-4xl rounded-2xl p-5 sm:p-8" id="feedbackForm" novalidate>
@@ -423,14 +425,14 @@
               <div class="form-field form-agreement md:col-span-2">
                 <div class="agreement-row flex items-start gap-3">
                   <input class="agreement-control mt-1 h-5 w-5 rounded border transition-colors" type="checkbox" id="agreement" name="agreement" value="yes" required aria-invalid="false" aria-describedby="agreementError" />
-                  <label for="agreement">Погоджуюся з <a href="privacy.html" target="_blank" rel="noopener noreferrer">демонстраційною політикою конфіденційності</a> <span aria-hidden="true">*</span></label>
+                  <label for="agreement">Погоджуюся з <a href="privacy.html" target="_blank" rel="noopener noreferrer">політикою конфіденційності</a> та відкриттям листа з введеними даними <span aria-hidden="true">*</span></label>
                 </div>
                 <p class="form-error" id="agreementError" aria-live="polite" hidden></p>
               </div>
             </div>
             <div class="form-actions flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mt-6">
-              <p>Поля із <span aria-hidden="true">*</span> обов’язкові. Форма працює лише як навчальна імітація.</p>
-              <button class="button button-primary form-submit w-full sm:w-auto min-h-12 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174f9b]" type="submit" disabled>Надіслати</button>
+              <p>Поля із <span aria-hidden="true">*</span> обов’язкові. Потрібен налаштований поштовий застосунок.</p>
+              <button class="button button-primary form-submit w-full sm:w-auto min-h-12 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174f9b]" type="submit" disabled>Підготувати лист</button>
             </div>
             <p class="form-status" id="feedbackStatus" role="status" aria-live="polite" hidden></p>
           </form>
@@ -448,8 +450,8 @@
     </main>
 
     <dialog class="feedback-dialog rounded-2xl p-6 sm:p-8" id="feedbackSuccessDialog" aria-labelledby="feedbackDialogTitle" aria-describedby="feedbackDialogDescription">
-      <h2 id="feedbackDialogTitle">Дякуємо!</h2>
-      <p id="feedbackDialogDescription">Форма успішно пройшла клієнтську валідацію. Це демонстрація: повідомлення не надсилалося на сервер.</p>
+      <h2 id="feedbackDialogTitle">Лист підготовлено</h2>
+      <p id="feedbackDialogDescription">Браузер спробував відкрити поштовий застосунок. Якщо він відкрився, перевірте лист і підтвердьте надсилання. Це повідомлення не підтверджує доставку.</p>
       <button class="button button-primary min-h-12 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174f9b]" type="button" id="feedbackDialogClose" autofocus>Закрити</button>
     </dialog>
 

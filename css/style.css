@@ -1024,3 +1024,7 @@ textarea.form-control { min-height: 10rem; resize: vertical; }
   body .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
   body .mobile-nav:not([hidden]) { display: block; }
 }
+
+.budget-save { margin: 1.5rem 0 .5rem; }
+.budget-save .button:disabled { opacity: .55; cursor: not-allowed; }
+.budget-save .calculator-hint { margin: .5rem 0 0; }

@@ -7,13 +7,37 @@
     hard: "Складний маршрут: потрібна підготовка, перевірка умов і спорядження; розгляньте гіда."
   };
   const money = cents => `${new Intl.NumberFormat("uk-UA", {minimumFractionDigits:2, maximumFractionDigits:2}).format(cents / 100)} грн`;
+  const noun = (number, one, few, many) => {
+    const n = Math.abs(number), last = n % 10, lastTwo = n % 100;
+    return lastTwo >= 11 && lastTwo <= 14 ? many : last === 1 ? one : last >= 2 && last <= 4 ? few : many;
+  };
   function init() {
     const form = document.querySelector("#trip-calculator-form");
     if (!form) return;
     const f = key => form.querySelector(`#trip-${key}`);
     const o = key => document.querySelector(`#trip-${key}`);
     const categories = ["food", "stay", "transport", "gear", "guide"];
+    const saveButton = o("save-budget");
+    const saveStatus = o("save-status");
+    const lastSaved = o("last-saved");
+    let currentBudget = null;
     let nightsEdited = false;
+    const params = new URLSearchParams(location.search);
+    const selectedTrail = ({synevyr:"Озеро Синевир", borzhava:"Полонина Боржава", hoverla:"Стежка до Говерли"})[params.get("trail")] || "";
+    if (Object.hasOwn(advice, params.get("route"))) f("route").value = params.get("route");
+    if (/^\d+$/.test(params.get("days") || "")) {
+      const presetDays = Number(params.get("days"));
+      if (Number.isSafeInteger(presetDays) && presetDays >= 1 && presetDays <= 14) {
+        f("days").value = String(presetDays);
+        f("nights").value = String(presetDays - 1);
+      }
+    }
+    try {
+      const saved = JSON.parse(localStorage.getItem("carpathian-trails-budget-v1") || "null");
+      if (saved && typeof saved.total === "string" && typeof saved.savedAt === "string") {
+        lastSaved.textContent = `Останній збережений кошторис: ${saved.total} · ${saved.savedAt}. Файл також завантажено на ваш пристрій.`;
+      }
+    } catch { /* Storage may be unavailable or contain obsolete data. */ }
     function error(key, message) {
       const control = f(key), node = o(`${key}-error`);
       control.setAttribute("aria-invalid", String(Boolean(message)));
@@ -51,6 +75,9 @@
       return value ?? 0;
     }
     function clear() {
+      currentBudget = null;
+      saveButton.disabled = true;
+      saveStatus.textContent = "";
       for (const key of ["total", "per-person", "per-day"]) o(key).textContent = "—";
       o("status").textContent = "Виправте позначені поля, щоб побачити кошторис.";
       for (const key of categories) { o(`${key}-cost`).textContent = "—"; o(`${key}-formula`).textContent = ""; }
@@ -63,7 +90,7 @@
       const stay = choice("stay", ["free", "camp", "shelter"]);
       const transport = choice("transport", ["self", "public", "transfer"]);
       const state = { valid: [people, days, nights, route, food, stay, transport].every(x => x !== null) };
-      o("route-advice").textContent = route ? advice[route] + " Складність сама по собі не додає витрат." : "";
+      o("route-advice").textContent = route ? `${selectedTrail ? `Обраний напрямок: ${selectedTrail}. ` : ""}${advice[route]} Складність сама по собі не додає витрат.` : "";
       o("meals").hidden = food === "own";
       o("stay-fields").hidden = nights === 0 || stay === "free";
       o("transport-fields").hidden = transport === "self";
@@ -74,7 +101,7 @@
       if (food && food !== "own") {
         const day = ["breakfast", "lunch", "dinner"].reduce((sum, key) => sum + readMoney(key, state), 0);
         foodCost = (people ?? 0) * (days ?? 0) * day;
-        foodFormula = `${people ?? "?"} осіб × ${days ?? "?"} днів × ${money(day)} (сніданок + обід + вечеря)`;
+        foodFormula = `${people ?? "?"} ${noun(people ?? 0,"особа","особи","осіб")} × ${days ?? "?"} ${noun(days ?? 0,"день","дні","днів")} × ${money(day)} (сніданок + обід + вечеря)`;
       } else ["breakfast", "lunch", "dinner"].forEach(key => error(key, ""));
       let stayCost = 0, stayFormula = nights === 0 ? "0 ночей" : "Дозволене безоплатне місце";
       if (nights !== 0 && stay && stay !== "free") {
@@ -89,13 +116,13 @@
         }
         const rate = readMoney("stay-rate", state);
         stayCost = qty * (nights ?? 0) * rate;
-        stayFormula = `${qty} ${unit === "person" ? "осіб" : unit === "tent" ? "наметів" : "місць"} × ${nights ?? "?"} ночей × ${money(rate)}`;
+        stayFormula = `${qty} ${unit === "person" ? noun(qty,"особа","особи","осіб") : unit === "tent" ? noun(qty,"намет","намети","наметів") : noun(qty,"місце","місця","місць")} × ${nights ?? "?"} ${noun(nights ?? 0,"ніч","ночі","ночей")} × ${money(rate)}`;
       } else ["stay-unit", "stay-qty", "stay-rate"].forEach(key => error(key, ""));
       let transportCost = 0, transportFormula = "Самостійний доїзд · не враховано";
       if (transport && transport !== "self") {
         const rate = readMoney("transport-rate", state);
         transportCost = transport === "public" ? (people ?? 0) * rate : rate;
-        transportFormula = transport === "public" ? `${people ?? "?"} осіб × ${money(rate)} за квитки в обидва боки` : `Трансфер групи: ${money(rate)} за поїздку`;
+        transportFormula = transport === "public" ? `${people ?? "?"} ${noun(people ?? 0,"особа","особи","осіб")} × ${money(rate)} за квитки в обидва боки` : `Трансфер групи: ${money(rate)} за поїздку`;
       } else error("transport-rate", "");
       let gearCost = 0;
       const parts = [];
@@ -132,8 +159,44 @@
       o("total").textContent = money(total);
       o("per-person").textContent = money(Math.round(total / people));
       o("per-day").textContent = money(Math.round(total / people / days));
-      o("status").textContent = `${people} осіб · ${days} дн. · ${nights} ночей. Складність не змінює суму.`;
+      o("status").textContent = `${people} ${noun(people,"особа","особи","осіб")} · ${days} ${noun(days,"день","дні","днів")} · ${nights} ${noun(nights,"ніч","ночі","ночей")}. Складність не змінює суму.`;
+      currentBudget = { people, days, nights, route, trail: selectedTrail, food, stay, transport,
+        rows: Object.entries(values).map(([key, [cost, formula]]) => ({
+          name: ({food:"Харчування", stay:"Проживання", transport:"Транспорт", gear:"Оренда спорядження", guide:"Послуги гіда"})[key],
+          cost: money(cost), formula
+        })),
+        total: money(total), perPerson: money(Math.round(total / people)),
+        perDay: money(Math.round(total / people / days)) };
+      saveButton.disabled = false;
+      saveStatus.textContent = "";
     }
+    saveButton.addEventListener("click", () => {
+      if (!currentBudget) return;
+      const savedAt = new Date().toLocaleString("uk-UA");
+      const budget = {...currentBudget, savedAt};
+      const lines = ["ЗЕЛЕНІ СТЕЖКИ КАРПАТ · КОШТОРИС ПОХОДУ", `Збережено: ${savedAt}`,
+        `Група: ${budget.people} ${noun(budget.people,"особа","особи","осіб")} · ${budget.days} ${noun(budget.days,"день","дні","днів")} · ${budget.nights} ${noun(budget.nights,"ніч","ночі","ночей")}`,
+        `Складність: ${{easy:"легка",medium:"середня",hard:"складна"}[budget.route]}`,
+        ...(budget.trail ? [`Обраний напрямок: ${budget.trail}`] : []),
+        "", ...budget.rows.flatMap(row => [`${row.name}: ${row.cost}`, `  ${row.formula}`]), "",
+        `УСЯ ГРУПА: ${budget.total}`, `НА ОДНУ ОСОБУ: ${budget.perPerson}`,
+        `НА ОДНУ ОСОБУ ЗА ДЕНЬ: ${budget.perDay}`, "",
+        "Орієнтир для планування, не бронювання. Перевірте актуальні ціни й умови маршруту.",
+        `${location.origin}${location.pathname.replace(/[^/]*$/, "")}PRICE_SOURCES.md`];
+      const blob = new Blob(["\uFEFF", lines.join("\n")], {type:"text/plain;charset=utf-8"});
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `koshtorys-karpaty-${new Date().toISOString().slice(0, 10)}.txt`;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      try { localStorage.setItem("carpathian-trails-budget-v1", JSON.stringify(budget)); }
+      catch { /* The downloadable file is still available. */ }
+      lastSaved.textContent = `Останній збережений кошторис: ${budget.total} · ${savedAt}. Файл також завантажено на ваш пристрій.`;
+      saveStatus.textContent = "Кошторис збережено у файлі TXT. Знайдіть його у завантаженнях браузера.";
+    });
     form.addEventListener("input", event => {
       if (event.target.id === "trip-nights") nightsEdited = true;
       if (event.target.id === "trip-days") {

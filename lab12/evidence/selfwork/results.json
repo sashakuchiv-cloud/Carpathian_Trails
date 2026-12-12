@@ -1,0 +1,89 @@
+{
+  "checked_utc": "2026-12-12T11:56:06.012584+00:00",
+  "cases": [
+    {
+      "name": "Default group total",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Save enabled for valid budget",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Downloaded budget includes total and formulas",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Last budget stored locally",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Saved budget survives reload",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Invalid people hide result and disable save",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "One day ignores hidden overnight gear",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Too few individual places block budget",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "JSON route catalog loaded",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Route filter",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Route prepopulates calculator",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Validated contact prepares addressed email",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Mobile has no horizontal overflow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Mobile menu opens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "No JavaScript page errors",
+      "passed": true,
+      "detail": "[]"
+    }
+  ],
+  "page_errors": [],
+  "console_errors": [],
+  "screenshots": [
+    "calculator-invalid.png",
+    "calculator-desktop-result.png",
+    "route-catalog.png",
+    "calculator-mobile.png",
+    "calculator-mobile-result.png"
+  ]
+}

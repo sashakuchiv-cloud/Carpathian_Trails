@@ -1,6 +1,7 @@
 """Small release gate for the static site and its local resources."""
 
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -58,7 +59,12 @@ def check(page):
 
 
 if __name__ == "__main__":
-    failures = {page: issues for page in ("index.html", "privacy.html") if (issues := check(page))}
+    pages = ("index.html", "routes.html", "about.html", "contact.html", "privacy.html")
+    failures = {page: issues for page in pages if (issues := check(page))}
+    routes = json.loads((ROOT / "data" / "routes.json").read_text(encoding="utf-8"))
+    missing_images = [route["image"] for route in routes if not (ROOT / route["image"]).is_file()]
+    if missing_images:
+        failures["route images"] = missing_images
     if failures:
         raise SystemExit(str(failures))
     print("Static site checks passed: resources, anchors, images, new-tab links and H1.")

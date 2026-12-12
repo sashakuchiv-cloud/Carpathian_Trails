@@ -39,7 +39,7 @@ function validateMessage(value) {
 }
 
 function validateAgreement(checked) {
-  return checked ? "" : "Підтвердьте згоду з демонстраційною політикою.";
+  return checked ? "" : "Підтвердьте згоду на відкриття поштового застосунку з введеними даними.";
 }
 
 const feedbackForm = document.getElementById("feedbackForm");
@@ -114,7 +114,7 @@ if (feedbackForm) {
   }
 
   feedbackForm.addEventListener("submit", (event) => {
-    event.preventDefault(); // No backend is connected; never send form values.
+    event.preventDefault();
     status.hidden = true;
     status.textContent = "";
     let firstInvalid = null;
@@ -126,13 +126,17 @@ if (feedbackForm) {
       return;
     }
 
-    feedbackForm.reset();
-    for (const name of Object.keys(fields)) clearError(name);
+    const subject = "Запитання про мандрівку — Зелені стежки Карпат";
+    const body = `Ім’я: ${fields.username.value.trim()}\nEmail: ${fields.email.value.trim()}\nТелефон: ${fields.phone.value.trim()}\n\n${fields.message.value.trim()}`;
+    const mailto = `mailto:sashakuchiv@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const link = document.createElement("a");
+    link.href = mailto;
+    link.click();
     if (dialog && typeof dialog.showModal === "function") {
       dialog.showModal();
       dialogClose.focus();
     } else {
-      status.textContent = "Форма пройшла клієнтську валідацію. Це демонстрація; дані не надсилалися.";
+      status.textContent = "Підготовлено лист у поштовому застосунку. Підтвердьте надсилання там; відкриття листа не означає його доставку.";
       status.hidden = false;
       submitButton.focus();
     }
