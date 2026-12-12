@@ -5,3 +5,4 @@
   from = "/"
   to = "/Final_Project/Website/"
   status = 302
+  force = true
