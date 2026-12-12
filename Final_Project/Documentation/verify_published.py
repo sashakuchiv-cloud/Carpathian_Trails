@@ -13,7 +13,7 @@ URLS={
     "GitHub Pages":"https://sashakuchiv-cloud.github.io/Carpathian_Trails/Final_Project/Website/",
     "Netlify":"https://zeleni-stezhky-karpat-c1c44e.netlify.app/",
 }
-files=("js/widget.js","js/routes.js","data.json","css/tailwind.min.css","assets/images/generated/route-hoverla-1200.webp")
+files=("js/widget.js","js/routes.js","js/plugins.js","data.json","css/tailwind.min.css","assets/images/generated/route-hoverla-1200.webp")
 def get(url):
     req=urllib.request.Request(url,headers={"User-Agent":"FinalProjectQA/1.0"})
     with urllib.request.urlopen(req,timeout=30) as response:

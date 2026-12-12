@@ -1,11 +1,12 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const carousel = document.querySelector('.trails-swiper');
   if (carousel && window.Swiper) {
     new Swiper(carousel, {
       loop: true,
       spaceBetween: 24,
-      speed: 600,
-      autoplay: {
+      speed: reducedMotion ? 0 : 600,
+      autoplay: reducedMotion ? false : {
         delay: 3500,
         disableOnInteraction: false,
         pauseOnMouseEnter: true,
@@ -34,7 +35,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const typedTarget = document.querySelector('#typed-text');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (typedTarget && window.Typed && !reducedMotion) {
     typedTarget.textContent = '';
     new Typed('#typed-text', {

@@ -149,6 +149,7 @@ figure("final-gallery-open.png", "Третє оригінальне зображ
 h("4. Тестування та аудит")
 p(f"Повторний запуск у Chromium: {sum(c['passed'] for c in qa['cases'])}/{len(qa['cases'])} браузерних сценаріїв, {sum(c['pass'] for c in reg['cases'])}/{len(reg['cases'])} регресійних сценаріїв калькулятора; помилок сторінки {len(qa['page_errors'])}, консольних помилок {len(qa['console_errors'])}. Вимірювання проведено {qa['checked_utc']} (UTC). Перевірені ширини 320, 375, 390, 768, 1024 і 1440 px. Фізичні смартфони, Safari та Samsung Internet не тестувалися в цьому середовищі.")
 selected = [c for c in qa["cases"] if any(word in c["name"].lower() for word in ("filter","theme","download","contact","image","mobile","gallery","slider","json","console","navigation","overflow"))][:22]
+selected += [c for c in qa["cases"] if "Reduced motion" in c["name"]]
 table(["Сценарій", "Очікувано", "Фактично / статус"],[(c["name"],str(c["expected"]),str(c["actual"])+(" — пройдено" if c["passed"] else " — збій")) for c in selected])
 p("Окремо перевірено від'ємні, нульові, надмірні та дробові значення, пусті поля, недопустимі select, некоректні тарифи, 0 ночей, приховані поля, покриття місць, групові та індивідуальні тарифи, швидкі зміни. Контрольні суми фінальної ЛР №11: 2 200 грн та 44 080 грн; відповідні параметри й фактичні відповіді містяться у calculator_regression_results.json.")
 figure("final-planner-invalid.png", "Некоректне введення приховує результат і показує помилку", 14)
@@ -174,7 +175,7 @@ figure("final-github-actions.png", "GitHub Actions для фінальної в�
 h("6. Опублікована версія")
 link("Netlify — фінальний сайт", NETLIFY)
 link("GitHub Pages — фінальна версія в каталозі", PAGES)
-p("Netlify переспрямовує корінь сайту на Final_Project/Website. Стара версія лабораторної №12 лишається в /lab12/. Після розгортання на обох хостах перевірено п'ять точних збігів ресурсів із локальною версією, динамічні маршрути й контрольну суму 2 200 грн; фактичний результат — Evidence/published_verification.json. QR-код містить адресу Netlify, а не стару адресу ЛР №12.")
+p("Netlify переспрямовує корінь сайту на Final_Project/Website. Стара версія лабораторної №12 лишається в /lab12/. Після розгортання на обох хостах перевірено шість точних збігів ресурсів із локальною версією, динамічні маршрути й контрольну суму 2 200 грн; фактичний результат — Evidence/published_verification.json. QR-код містить адресу Netlify, а не стару адресу ЛР №12.")
 figure("final-site-qr.png", "QR-код фінального Netlify-сайту", 5)
 figure("final-published-address.png", "Опублікований сайт із видимим адресним рядком браузера", 14)
 

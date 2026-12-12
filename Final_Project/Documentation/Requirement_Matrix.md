@@ -21,7 +21,7 @@
 | Адаптивність 320–1440 px | Перевірено шість ширин на шести сторінках у Chromium | `Evidence/final_qa_results.json` | Виконано |
 | Реальні фізичні пристрої, Safari, Samsung Internet | Потребує доступу власниці до пристроїв | `MANUAL_STEPS.md` | Частково |
 | Продуктивність і Lighthouse | Свіжий мобільний аудит кожної з п'яти сторінок | `Evidence/lighthouse_final_summary.json`, звіт §4 | Виконано |
-| Автоматизовані та браузерні тести | 43 регресійні та 157 браузерних кейсів | `Evidence/*results.json`, `Website/scripts/` | Виконано |
+| Автоматизовані та браузерні тести | 43 регресійні та 159 браузерних кейсів | `Evidence/*results.json`, `Website/scripts/` | Виконано |
 | CI/CD і публікація | GitHub Actions успішно завершив run 48977098744; обидва сайти перевірені за ресурсами й калькулятором | `.github/workflows/final-project-ci.yml`, `Evidence/published_verification.json`, звіт §5–6 | Виконано |
 | Звіт DOCX/PDF, скріншоти, QR, промпт-паспорт | Фінальний звіт, фактичні скріншоти й задокументовані промпти | `Report/`, `Screenshots/`, `Documentation/Prompt_Passport.md` | Виконано |
 
