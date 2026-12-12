@@ -1,0 +1,103 @@
+{
+  "checked_utc": "2026-12-12T13:02:17.888869+00:00",
+  "sites": {
+    "GitHub Pages": {
+      "source": "https://sashakuchiv-cloud.github.io/Carpathian_Trails/Final_Project/Website/",
+      "checks": [
+        {
+          "name": "landing HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "final navigation on landing",
+          "passed": true
+        },
+        {
+          "name": "js/widget.js identical to local",
+          "passed": true
+        },
+        {
+          "name": "js/routes.js identical to local",
+          "passed": true
+        },
+        {
+          "name": "data.json identical to local",
+          "passed": true
+        },
+        {
+          "name": "css/tailwind.min.css identical to local",
+          "passed": true
+        },
+        {
+          "name": "assets/images/generated/route-hoverla-1200.webp identical to local",
+          "passed": true
+        },
+        {
+          "name": "five dynamic route cards",
+          "passed": true
+        },
+        {
+          "name": "initial 2,200 UAH budget",
+          "passed": true
+        },
+        {
+          "name": "no page or console errors",
+          "passed": true
+        }
+      ],
+      "page_errors": [],
+      "console_errors": [],
+      "landing_url": "https://sashakuchiv-cloud.github.io/Carpathian_Trails/Final_Project/Website/",
+      "passed": true
+    },
+    "Netlify": {
+      "source": "https://zeleni-stezhky-karpat-c1c44e.netlify.app/",
+      "checks": [
+        {
+          "name": "landing HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "final navigation on landing",
+          "passed": true
+        },
+        {
+          "name": "js/widget.js identical to local",
+          "passed": true
+        },
+        {
+          "name": "js/routes.js identical to local",
+          "passed": true
+        },
+        {
+          "name": "data.json identical to local",
+          "passed": true
+        },
+        {
+          "name": "css/tailwind.min.css identical to local",
+          "passed": true
+        },
+        {
+          "name": "assets/images/generated/route-hoverla-1200.webp identical to local",
+          "passed": true
+        },
+        {
+          "name": "five dynamic route cards",
+          "passed": true
+        },
+        {
+          "name": "initial 2,200 UAH budget",
+          "passed": true
+        },
+        {
+          "name": "no page or console errors",
+          "passed": true
+        }
+      ],
+      "page_errors": [],
+      "console_errors": [],
+      "landing_url": "https://zeleni-stezhky-karpat-c1c44e.netlify.app/final_project/website/",
+      "passed": true
+    }
+  }
+}

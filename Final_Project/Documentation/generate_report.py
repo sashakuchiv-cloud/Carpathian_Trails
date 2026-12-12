@@ -21,16 +21,18 @@ DOCX = OUT / "Final_Project_Report.docx"
 PDF = OUT / "Final_Project_Report.pdf"
 GITHUB = "https://github.com/sashakuchiv-cloud/Carpathian_Trails"
 PAGES = "https://sashakuchiv-cloud.github.io/Carpathian_Trails/Final_Project/Website/"
-NETLIFY = "https://zeleni-stezhky-karpat-c1c44e.netlify.app/"
-COMMIT = os.environ.get("FINAL_COMMIT", "поточна версія гілки main; хеш після публікації")
-RUN = os.environ.get("FINAL_RUN", "перевірити в GitHub Actions після публікації")
+NETLIFY = os.environ.get("FINAL_NETLIFY", "https://zeleni-stezhky-karpat-c1c44e.netlify.app/")
+COMMIT = os.environ.get("FINAL_COMMIT", "32f166de698832358edba7d953f1da0fab56e479")
+RUN = os.environ.get("FINAL_RUN", "https://github.com/sashakuchiv-cloud/Carpathian_Trails/actions/runs/48977098744")
 
 qa = json.loads((EVIDENCE / "final_qa_results.json").read_text(encoding="utf-8"))
 reg = json.loads((EVIDENCE / "calculator_regression_results.json").read_text(encoding="utf-8"))
 lh = json.loads((EVIDENCE / "lighthouse_final_summary.json").read_text(encoding="utf-8"))
+published = json.loads((EVIDENCE / "published_verification.json").read_text(encoding="utf-8"))
 assert qa["cases"] and all(c["passed"] for c in qa["cases"])
 assert not qa["page_errors"] and not qa["console_errors"]
 assert reg["cases"] and all(c["pass"] for c in reg["cases"])
+assert all(site["passed"] for site in published["sites"].values())
 
 qrcode.make(NETLIFY).save(SHOTS / "final-site-qr.png")
 
@@ -118,10 +120,13 @@ doc.add_page_break()
 h("1. Дослідницький бриф")
 p("Мета — допомогти самостійним туристичним групам обрати напрямок Карпат і скласти перевірюваний попередній кошторис. Проблема: загальна сума без складу витрат не дає змоги порівняти варіанти харчування, ночівлі, доїзду й спорядження. Платформа показує формулу кожної категорії та дозволяє зберегти результат у TXT.")
 p("Цільова аудиторія — студенти, сім'ї й невеликі групи, які планують похід без готового пакета. Основні потреби: вибір локації, оцінка тривалості, прозорі витрати на кожну особу і групу, доступність на телефоні та зрозумілі застереження щодо актуальності цін.")
-p("Для порівняння розглянуто типові туристичні каталоги й сторінки постачальників: вони описують маршрут або окрему послугу, проте користувачеві доводиться самостійно зводити квитки, їжу, нічліг і прокат. Наш MVP поєднує фільтр напрямків із деталізованим плануванням. Це навчальний прототип без бронювання, платежів і гарантій безпечності маршруту.")
+p("Аналіз аналогів: AllTrails пропонує фільтри пошуку стежок, а Komoot — вебпланування маршруту з урахуванням виду активності. У нашому навчальному MVP вибір напрямку поєднаний із прозорим кошторисом групи та TXT-збереженням. Це не твердження про відсутність таких функцій в інших сервісах. Джерела й дата перевірки: Documentation/Competitor_Analysis.md. Сайт не бронює послуг, не приймає платежів і не гарантує безпечності маршруту.")
+link("AllTrails: офіційна довідка про фільтри", "https://support.alltrails.com/hc/en-us/articles/37227964040852-How-to-use-filters-to-find-trails")
+link("Komoot: офіційна довідка про планування", "https://support.komoot.com/hc/en-us/articles/10194270667034-Plan-routes-on-the-website")
 p("Дизайн зберігає брендову зелену палітру та 3D-ілюстрацію попередніх лабораторних. Нові пейзажі створені як художні ШІ-ілюстрації; вони не слугують фотографічним підтвердженням конкретної точки. Світла й темна теми, великі інтерактивні елементи і спільна навігація полегшують використання на різних екранах.")
 p("Можлива майбутня монетизація: партнерські комісії від бронювання садиб, роботи гідів або прокату спорядження. Наразі партнерств і бронювання на сайті немає.")
 figure("final-home-light.png", "Головна сторінка у світлій темі", 14)
+figure("final-home-dark.png", "Головна сторінка у темній темі", 14)
 
 h("2. Технічний опис вебпродукту")
 table(["Сторінка", "Призначення"], [("index.html", "Презентація, добірка маршрутів, слайдер і галерея."),("routes.html", "П'ять напрямків і фільтри за регіоном, складністю, днями, бюджетом та типом."),("planner.html", "Кошторис, валідація, збереження TXT."),("about.html", "Концепція, відповідальні подорожі, межі даних."),("contact.html", "Контакти та валідована форма через mailto."),("privacy.html", "Пояснення локального зберігання і зовнішніх ресурсів.")])
@@ -162,13 +167,14 @@ h("5. Код та автоматизація")
 link("Репозиторій", GITHUB)
 link("Конкретний коміт фінального проєкту", GITHUB + "/commit/" + COMMIT if len(COMMIT)==40 else GITHUB)
 p("Хеш версії: " + COMMIT)
+p("Це коміт коду фінального сайту; пізніший коміт із цим звітом і скріншотами не змінює Website/. Для оцінювання сайту використовуйте зазначений коміт коду та посилання на опубліковану версію.")
 p("GitHub Actions: " + RUN + ". Workflow `final-project-ci.yml` виконує npm ci, збірку Tailwind, статичну перевірку й браузерні тести. Знімок фактичного успішного запуску наведено нижче, якщо CI завершився до формування звіту.")
 figure("final-github-actions.png", "GitHub Actions для фінальної версії", 14)
 
 h("6. Опублікована версія")
 link("Netlify — фінальний сайт", NETLIFY)
 link("GitHub Pages — фінальна версія в каталозі", PAGES)
-p("Netlify переспрямовує корінь сайту на Final_Project/Website. Стара версія лабораторної №12 лишається в /lab12/. Відповідність опублікованої версії коміту фіксується в Evidence після розгортання. QR-код містить адресу Netlify, а не стару адресу ЛР №12.")
+p("Netlify переспрямовує корінь сайту на Final_Project/Website. Стара версія лабораторної №12 лишається в /lab12/. Після розгортання на обох хостах перевірено п'ять точних збігів ресурсів із локальною версією, динамічні маршрути й контрольну суму 2 200 грн; фактичний результат — Evidence/published_verification.json. QR-код містить адресу Netlify, а не стару адресу ЛР №12.")
 figure("final-site-qr.png", "QR-код фінального Netlify-сайту", 5)
 figure("final-published-address.png", "Опублікований сайт із видимим адресним рядком браузера", 14)
 
