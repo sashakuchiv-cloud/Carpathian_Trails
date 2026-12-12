@@ -1,5 +1,5 @@
 {
-  "checked_utc": "2026-12-12T13:02:17.888869+00:00",
+  "checked_utc": "2026-12-12T13:13:38.972050+00:00",
   "sites": {
     "GitHub Pages": {
       "source": "https://sashakuchiv-cloud.github.io/Carpathian_Trails/Final_Project/Website/",
@@ -18,6 +18,10 @@
         },
         {
           "name": "js/routes.js identical to local",
+          "passed": true
+        },
+        {
+          "name": "js/plugins.js identical to local",
           "passed": true
         },
         {
@@ -67,6 +71,10 @@
         },
         {
           "name": "js/routes.js identical to local",
+          "passed": true
+        },
+        {
+          "name": "js/plugins.js identical to local",
           "passed": true
         },
         {
